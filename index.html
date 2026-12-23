@@ -6,7 +6,7 @@
 <title>Banff New Year's Trip</title>
 <meta name="description" content="Our Banff and Lake Louise New Year's ski trip: plan, costs, votes and ideas.">
 <meta property="og:title" content="Banff New Year's Trip">
-<meta property="og:description" content="Ski Lake Louise, sleep in Banff. Vote on the plan, add ideas, claim something to book.">
+<meta property="og:description" content="Ski Lake Louise, sleep in Banff. Ski December 31, explore together, and follow Michael’s separate arrival plan.">
 <meta name="theme-color" content="#0b1120">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -178,6 +178,28 @@ main{padding:16px max(16px,env(safe-area-inset-right,0px)) calc(var(--tabbar) + 
 .times span{background:var(--chip);border-radius:8px;padding:4px 9px;font-size:.8rem;font-weight:700;font-variant-numeric:tabular-nums}
 .times span.key{background:var(--accent);color:var(--accent-ink)}
 
+/* Shared itinerary */
+.plan-summary{border-color:#42638a;background:linear-gradient(135deg,#192d4b,var(--surface))}
+.plan-summary p{max-width:65ch}
+.plan-facts{display:flex;flex-wrap:wrap;gap:8px}
+.plan-days{display:flex;flex-direction:column;gap:16px}
+.day-heading{display:flex;align-items:center;gap:14px}
+.day-heading .date{min-width:62px}
+.day-heading h3{font-size:1.08rem;margin-bottom:3px}
+.day-block{display:flex;flex-direction:column;gap:10px}
+.day-block + .day-block{border-top:1px solid var(--line);padding-top:14px}
+.day-block h4{margin:0;color:var(--accent-2);font-size:.85rem}
+.plan-note{padding:12px 14px;border-left:3px solid var(--sun);border-radius:4px 12px 12px 4px;background:var(--sun-soft);font-size:.83rem}
+.plan-details summary{cursor:pointer;font-family:var(--display);font-weight:700}
+.plan-details[open] summary{margin-bottom:12px}
+.plan-details .rows{margin-top:10px}
+.rank-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.rank-row:first-child{border-top:0}
+.rank-row .s{font-size:.8rem;color:var(--muted);margin-top:3px}
+.rank-count{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accent-2);font-weight:800}
+#voteBasisNote{font-size:.8rem;color:var(--muted)}
+@media(max-width:480px){.day-heading h3{font-size:1rem}.day-heading .date{min-width:54px}.plan-summary .seg{flex-wrap:wrap}.plan-summary .seg button{white-space:normal}}
+
 /* Costs */
 .field{display:flex;flex-direction:column;gap:8px}
 .field > label,.field > .lbl{font-size:.78rem;font-weight:800;color:var(--muted);letter-spacing:.03em}
@@ -279,8 +301,8 @@ footer.src{font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6p
       <div class="in">
         <span class="tag">⛷ SkiBig3 · New Year's in Banff</span>
         <h1>Banff New Year's Trip</h1>
-        <p id="heroSub">Land Wed Dec 30, 11:15 AM · Home Sun Jan 3, 8 PM</p>
-        <div class="count" id="count" aria-label="Countdown to landing in Calgary">
+        <p id="heroSub">Dec 30 arrivals: main group 11:15 AM · Michael 3:30 PM · Home Jan 3</p>
+        <div class="count" id="count" aria-label="Countdown to the main group landing in Calgary">
           <div><b id="cD">--</b><span>days</span></div><div><b id="cH">--</b><span>hrs</span></div><div><b id="cM">--</b><span>min</span></div><div><b id="cS">--</b><span>sec</span></div>
         </div>
       </div>
@@ -295,7 +317,7 @@ footer.src{font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6p
     </div>
 
     <div class="grid3">
-      <a class="stat" href="#costs"><span>Per person</span><b id="sTotal">$—</b><span id="sTotalSub">all-in estimate</span></a>
+      <a class="stat" href="#costs"><span>Known subtotal</span><b id="sTotal">$—</b><span id="sTotalSub">all-in estimate</span></a>
       <a class="stat" href="#plan"><span>On the slopes</span><b id="sSki">—</b><span id="sSkiSub"></span></a>
       <a class="stat" href="#plan"><span>Fly home</span><b id="sHome">—</b><span id="sHomeSub">WestJet</span></a>
     </div>
@@ -305,17 +327,17 @@ footer.src{font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6p
       <div class="rows">
         <div class="r"><span class="icon-tile">✈️</span><div><div class="t">Flights · WestJet</div><div class="s">WS1161 Dec 30, 7 AM · WS1166 Jan 3, 8 PM</div></div><div class="act lk"><a class="btn sm" href="https://www.westjet.com/en-us/manage" target="_blank" rel="noopener">Manage trip ↗</a></div></div>
         <div class="r"><span class="icon-tile">🏨</span><div><div class="t">Banff Inn</div><div class="s">501 Banff Ave, Banff · <a class="link" href="tel:+14037628844">(403) 762-8844</a> · Dec 30 – Jan 3</div></div><div class="act lk"><a class="btn sm" href="https://banffinn.com/" target="_blank" rel="noopener">Website ↗</a><a class="btn sm" href="https://www.google.com/maps/search/?api=1&amp;query=Banff+Inn%2C+501+Banff+Ave%2C+Banff%2C+AB" target="_blank" rel="noopener">Map ↗</a><a class="btn sm" href="https://www.booking.com/hotel/ca/the-banff-inn.html?checkin=2026-12-30&amp;checkout=2027-01-03" target="_blank" rel="noopener">Booking.com ↗</a></div></div>
-        <div class="r"><span class="icon-tile">🚍</span><div><div class="t">Airport → downtown Calgary</div><div class="s">Route 500 · 12:25 PM for most of us, 4:24 PM for Michael · CA$4</div></div><div class="act lk"><a class="btn sm" href="https://www.yyc.com/en-us/transportation/public-transit" target="_blank" rel="noopener">Airport transit ↗</a><a class="btn sm" href="https://www.calgarytransit.com/" target="_blank" rel="noopener">Calgary Transit ↗</a></div></div>
+        <div class="r"><span class="icon-tile">🚍</span><div><div class="t">Airport → downtown Calgary</div><div class="s">Main group only · around 12:25 PM · check Dec 30 service · budget CA$4</div></div><div class="act lk"><a class="btn sm" href="https://www.yyc.com/en-us/transportation/public-transit" target="_blank" rel="noopener">Airport transit ↗</a><a class="btn sm" href="https://www.calgarytransit.com/" target="_blank" rel="noopener">Calgary Transit ↗</a></div></div>
         <div class="r"><span class="icon-tile">🚌</span><div><div class="t">FlixBus to Banff · Wed Dec 30</div><div class="s">2:00 PM from Downtown (11 Ave SE), arrives 4:05 PM</div></div><div class="act lk"><a class="btn sm" href="https://shop.flixbus.ca/search?departureCity=e8e458e8-e334-48bd-80c6-d2d5bf3dcbd6&amp;arrivalCity=33ca383d-f2f4-4744-9ef3-d4cb4b0caa78&amp;rideDate=30.12.2026&amp;adult=1&amp;_locale=en_CA" target="_blank" rel="noopener">Tickets ↗</a></div></div>
-        <div class="r"><span class="icon-tile">🚌</span><div><div class="t">FlixBus to the airport · Sun Jan 3</div><div class="s">3:30 PM from Banff, arrives at the airport 6:05 PM</div></div><div class="act lk"><a class="btn sm" href="https://shop.flixbus.ca/search?departureCity=33ca383d-f2f4-4744-9ef3-d4cb4b0caa78&amp;arrivalCity=e8e458e8-e334-48bd-80c6-d2d5bf3dcbd6&amp;rideDate=03.01.2027&amp;adult=1&amp;_locale=en_CA" target="_blank" rel="noopener">Tickets ↗</a></div></div>
-        <div class="r"><span class="icon-tile">🚐</span><div><div class="t">Free ski shuttle</div><div class="s">SkiBig3 bus from Banff hotels to the 3 resorts</div></div><div class="act lk"><a class="btn sm" href="https://www.skibig3.com/ski/ski-shuttle/" target="_blank" rel="noopener">Schedule ↗</a></div></div>
+        <div class="r"><span class="icon-tile">🚌</span><div><div class="t">Return shuttle · Sun Jan 3</div><div class="s">Proposed Brewster Express · 2 PM from Banff → 4 PM YYC · not booked</div></div><div class="act lk"><a class="btn sm" href="https://www.pursuit.com/experiences/brewster-express/" target="_blank" rel="noopener">Tickets ↗</a></div></div>
+        <div class="r"><span class="icon-tile">🚐</span><div><div class="t">Free ski shuttle</div><div class="s">Dec 31 · Lake Louise Ski Resort · Fox Inn pickup 7:33 AM</div></div><div class="act lk"><a class="btn sm" href="https://www.skilouise.com/getting-here/by-shuttle/" target="_blank" rel="noopener">Schedule ↗</a></div></div>
         <div class="r"><span class="icon-tile">🎟</span><div><div class="t">Lift tickets and rentals</div><div class="s">SkiBig3</div></div><div class="act lk"><a class="btn sm" href="https://www.skibig3.com/ski/lift-tickets/" target="_blank" rel="noopener">Lift tickets ↗</a><a class="btn sm" href="https://www.skibig3.com/ski/rentals/" target="_blank" rel="noopener">Rentals ↗</a></div></div>
         <div class="r"><span class="icon-tile">♨️</span><div><div class="t">Hot springs, gondola and the park</div><div class="s">Off-slope day plans</div></div><div class="act lk"><a class="btn sm" href="https://www.hotsprings.ca/banff/" target="_blank" rel="noopener">Hot springs ↗</a><a class="btn sm" href="https://www.pursuit.com/experiences/banff-gondola/" target="_blank" rel="noopener">Gondola ↗</a><a class="btn sm" href="https://parks.canada.ca/pn-np/ab/banff" target="_blank" rel="noopener">Parks Canada ↗</a></div></div>
       </div>
     </div>
 
     <div class="card">
-      <div class="card-head"><h2>Still to decide</h2><a class="link" href="#vote">Vote →</a></div>
+      <div class="card-head"><h2>Trip at a glance</h2><a class="link" href="#vote">Vote →</a></div>
       <div class="rows" id="decide"></div>
     </div>
 
@@ -333,127 +355,87 @@ footer.src{font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6p
 
   <!-- PLAN -->
   <section class="view" id="v-plan" hidden>
-    <div><h1>The plan</h1><p class="muted">Land Dec 30 at 11:15 AM, bus into downtown Calgary and take the 2 PM FlixBus to Banff, then four nights at the Banff Inn (Dec 30 – Jan 3). Home Jan 3 at 8 PM.</p></div>
+    <div><h1>The itinerary</h1><p class="muted">December 30, 2026 – January 3, 2027 · Six people · Four nights at Banff Inn · No rental car</p></div>
+    <div class="card plan-summary">
+      <div class="card-head"><h2>One shared plan</h2><span class="pill good">Skiing · Thu Dec 31</span></div>
+      <p>Ski day is set for December 31. The remaining days prioritize the activity votes, with time for meals, travel and warming up. Michael joins the group on the first evening.</p>
+      <div class="plan-facts"><span class="pill">Dec 30 · Arrive</span><span class="pill">Dec 31 · Ski + NYE</span><span class="pill">Jan 1 · Lake Louise</span><span class="pill">Jan 2 · Banff</span><span class="pill">Jan 3 · Fly home</span></div>
+      <div class="seg" id="planAudience" role="group" aria-label="Whose itinerary?"><button type="button" data-v="group" aria-pressed="true">Main group</button><button type="button" data-v="michael" aria-pressed="false">Michael</button></div>
+      <p class="small muted" id="planAudienceNote"></p>
+      <p class="small muted">All times are local Mountain time. Activity blocks are planning targets; transport times are published schedules, not reservations. No airport transfers are booked yet.</p>
+    </div>
+    <div class="plan-days" id="days" aria-live="polite"></div>
 
+    <details class="card plan-details" id="voteBasis">
+      <summary>Why these activities? See all 29 vote totals</summary>
+      <p class="small">All six activities with 4 votes have a place: Tunnel Mountain, both skating ideas, snowshoeing, hot springs and pubs. The 3-vote town sights fit the non-skiers’ December 31 route. Guided ice climbing also has 3 votes, but requires a guide, a separate budget and a half/full-day slot; it stays an opt-in replacement, not an extra stop.</p>
+      <p id="voteBasisNote"></p><div id="voteRanking"></div>
+    </details>
+
+    <div class="section-title"><h2>Book these to make it work</h2><span class="muted small">Times first, then tickets</span></div>
     <div class="card">
-      <div class="card-head"><h2>Flights</h2><span class="pill good">Booked · $191 round trip</span></div>
+      <ol class="tl">
+        <li><span class="time">Arrivals</span><span>Main five: Dec 30 downtown Calgary → Banff FlixBus at 2 PM. Michael: direct YYC → Banff Brewster Express at 5 PM; quote his fare separately. Follow the booked pickup instructions.</span></li>
+        <li><span class="time">Skiing</span><span>Dec 31 Lake Louise lift access and rentals. Book a Banff pickup for Dec 30, not Canmore. Michael must confirm a late fitting/delivery, or reserve resort pickup for Dec 31 and allow time before skiing. Confirm the resort rental price separately.</span></li>
+        <li><span class="time">New Year</span><span>Reserve a 6:30 PM group dinner on Dec 31 and check pub entry/NYE tickets. These are plans, not confirmed bookings.</span></li>
+        <li><span class="time">Lake day</span><span>Reserve six seats on Roam 8X for Jan 1: 11:20 AM out, 4:40 PM back. Arrive 20 minutes early in each direction. Reserve skate/snowshoe rentals and check holiday collection/return hours.</span></li>
+        <li><span class="time">Departure</span><span>Proposed Jan 3 Brewster Express: 2 PM Banff → 4 PM YYC. Hotel pickups may be earlier; be ready from 12:45 PM and follow the ticket. Michael’s return is around the group’s time; confirm his exact flight before booking six seats.</span></li>
+      </ol>
+      <p class="plan-note">The previous 3:30 PM FlixBus reaches YYC at 6:05 PM, leaving only 1 h 55 m before the 8 PM flight. The proposed shuttle gives 4 hours. Lower-cost fallback: the 11 AM FlixBus → YYC 12:55 PM, with an early checkout and a long airport wait. Choose one return service when booking; neither is booked.</p>
+    </div>
+
+    <details class="card plan-details">
+      <summary>Transport, flights and hotel details</summary>
       <div class="rows">
-        <div class="r"><span class="icon-tile">🛫</span><div><div class="t">Wed Dec 30 · 7:00 AM → 11:15 AM</div><div class="s">PHX → YYC · WestJet WS1161 · Boeing 737 · nonstop, 3 h 15 m</div></div><span class="pill good">Out</span></div>
-        <div class="r"><span class="icon-tile">🛬</span><div><div class="t">Sun Jan 3 · 8:00 PM → 10:15 PM</div><div class="s">YYC → PHX · WestJet WS1166 · Boeing 737 · nonstop, 3 h 15 m</div></div><span class="pill good">Home</span></div>
+        <div class="r"><span class="icon-tile">✈️</span><div><div class="t">Main group flights · WestJet</div><div class="s">WS1161 · Dec 30, 7:00 AM PHX → 11:15 AM YYC<br>WS1166 · Jan 3, 8:00 PM YYC → 10:15 PM PHX<br>$191 round trip as recorded. Check your own ticket for times and baggage. Michael booked separately.</div></div><div class="act lk"><a class="btn sm" href="https://www.westjet.com/en-us/manage" target="_blank" rel="noopener">Manage flight ↗</a></div></div>
+        <div class="r"><span class="icon-tile">🏨</span><div><div class="t">Banff Inn · Dec 30 – Jan 3</div><div class="s">501 Banff Ave · $1,350 total · <span id="lodgeEach">$225 each for 6</span><br>Check-in from 4 PM; checkout by 11 AM. Ask the desk to hold bags on departure day.</div></div><div class="act lk"><a class="btn sm" href="https://banffinn.com/" target="_blank" rel="noopener">Hotel ↗</a><a class="btn sm" href="https://www.google.com/maps/search/?api=1&amp;query=Banff+Inn%2C+501+Banff+Ave%2C+Banff%2C+AB" target="_blank" rel="noopener">Map ↗</a></div></div>
+        <div class="r"><span class="icon-tile">🚍</span><div><div class="t">Main group · Route 500 + FlixBus</div><div class="s">Aim for Route 500 around 12:25 PM, then walk from 4 Ave SW / 2 St SW to 123 11 Ave SE. Be at FlixBus by 1:40 PM for the 2 PM departure; Banff arrival 4:05 PM. The city-bus time is an estimate: check Dec 30 service and the terminal boarding stop. If delayed, rebook an available later coach before leaving YYC.</div></div><div class="act lk"><a class="btn sm" href="https://www.calgarytransit.com/" target="_blank" rel="noopener">City bus ↗</a><a class="btn sm" href="https://shop.flixbus.ca/search?departureCity=e8e458e8-e334-48bd-80c6-d2d5bf3dcbd6&amp;arrivalCity=33ca383d-f2f4-4744-9ef3-d4cb4b0caa78&amp;rideDate=30.12.2026&amp;adult=5&amp;_locale=en_CA" target="_blank" rel="noopener">Dec 30 coach ↗</a></div></div>
+        <div class="r"><span class="icon-tile">🚐</span><div><div class="t">Michael’s arrival + everyone’s return · Brewster</div><div class="s">Dec 30: 5 PM YYC → 7 PM Banff. Jan 3: 2 PM Banff → 4 PM YYC. Published winter 2026–27 times; price and seats need confirmation. Specify Banff Inn and check the actual hotel pickup/drop-off.</div></div><div class="act lk"><a class="btn sm" href="https://www.pursuit.com/experiences/brewster-express/" target="_blank" rel="noopener">Schedule / quote ↗</a></div></div>
+        <div class="r"><span class="icon-tile">⛷</span><div><div class="t">Dec 31 · Free Lake Louise ski shuttle</div><div class="s">Be at Fox Inn &amp; Suites by 7:20 AM for the 7:33 AM pickup. Return from the resort at 3:45 PM, leaving time to change before NYE. Published Dec 4, 2026 schedule; verify before travel. This bus serves the ski resort, not the lakeshore.</div></div><div class="act lk"><a class="btn sm" href="https://www.skilouise.com/getting-here/by-shuttle/" target="_blank" rel="noopener">Ski shuttle ↗</a><a class="btn sm" href="https://www.skibig3.com/ski/rentals/" target="_blank" rel="noopener">Rentals ↗</a></div></div>
+        <div class="r"><span class="icon-tile">⛸</span><div><div class="t">Jan 1 · Roam 8X to the lakeshore</div><div class="s">11:20 AM Banff High School Transit Hub → 12:12 PM lakeshore. Return 4:40 PM → 5:34 PM Banff. Budget CA$25 return per adult plus reservation fees. The 8X does not serve the ski resort.</div></div><div class="act lk"><a class="btn sm" href="https://roamtransit.com/fares/reservations/winter-reservations/" target="_blank" rel="noopener">Reserve 8X ↗</a></div></div>
       </div>
-      <div class="act lk" style="justify-content:flex-start"><a class="btn sm" href="https://www.westjet.com/en-us/manage" target="_blank" rel="noopener">Manage trip on WestJet ↗</a></div>
-      <p class="small muted">Free Wi-Fi and in-seat power on both flights. Check your fare for bags: WestJet's basic fare has no carry-on and charges for checked bags.</p>
-    </div>
+    </details>
 
-    <div class="card">
-      <div class="card-head"><h2>Lodging · Banff Inn</h2><span class="pill good">$1,350 total</span></div>
-      <div class="rows">
-        <div class="r"><span class="icon-tile">🏨</span><div><div class="t">Banff Inn · Wed Dec 30 – Sun Jan 3, 4 nights</div><div class="s">501 Banff Ave, Banff · <a class="link" href="tel:+14037628844">(403) 762-8844</a> · <span id="lodgeEach">$225 each for 6</span></div></div><div class="act lk"><a class="btn sm" href="https://banffinn.com/" target="_blank" rel="noopener">Website ↗</a><a class="btn sm" href="https://www.google.com/maps/search/?api=1&amp;query=Banff+Inn%2C+501+Banff+Ave%2C+Banff%2C+AB" target="_blank" rel="noopener">Map ↗</a><a class="btn sm" href="https://www.booking.com/hotel/ca/the-banff-inn.html?checkin=2026-12-30&amp;checkout=2027-01-03" target="_blank" rel="noopener">Booking.com ↗</a></div></div>
-      </div>
-      <p class="small muted">Walk to Banff Ave and the ski-bus stops. Booking sites list check-in from 4 PM and check-out at 11 AM; confirm on your booking.</p>
-    </div>
-
-    <div class="section-title"><h2>Day by day</h2></div>
-    <div class="field"><span class="lbl">ARE YOU SKIING? (1 DAY)</span><div class="seg" id="planDays"><button data-v="1" type="button">⛷ Skiing 1 day</button><button data-v="0" type="button">🚶 Not skiing</button></div></div>
-    <div class="field" id="planSkiField"><span class="lbl" id="planSkiLbl">YOUR SKI DAYS</span><div class="seg" id="planSki"></div></div>
-    <div class="card" id="days"></div>
-
-    <div class="section-title"><h2>Winter hikes</h2><span class="muted small">All reachable without a car · ❤️ = voted on the Vote page</span></div>
-    <div class="card">
-      <p class="small muted">Bring ice cleats: trails are packed snow and ice. It's light from about 8:30 AM to 4:30 PM, and often −10 to −20 °C. Stay on Parks Canada's marked winter trails; some summer routes cross avalanche paths.</p>
-      <div class="rows">
-        <div class="r"><span class="icon-tile">⛰</span><div><div class="t">Tunnel Mountain summit <span class="pill good">❤️ voted</span></div><div class="s">Walk from town to the St. Julien Rd trailhead · best view of town · cleats needed</div></div><div class="act lk"><span class="pill">4.5 km · 1.5–2 h</span><a class="btn sm" href="https://www.parks.canada.ca/pn-np/ab/banff/activ/marchehiver-winterwalking" target="_blank" rel="noopener">Trail info ↗</a></div></div>
-        <div class="r"><span class="icon-tile">💧</span><div><div class="t">Bow Falls + Surprise Corner <span class="pill good">❤️ voted</span></div><div class="s">Walk from downtown · partly frozen falls, then the postcard view of the Banff Springs</div></div><div class="act lk"><span class="pill">3 km · 1 h</span></div></div>
-        <div class="r"><span class="icon-tile">🪨</span><div><div class="t">Hoodoos trail along the Bow River</div><div class="s">Starts at Surprise Corner · mostly flat, frozen-river views · walk back the same way</div></div><div class="act lk"><span class="pill">4.8 km each way</span></div></div>
-        <div class="r"><span class="icon-tile">🦌</span><div><div class="t">Fenland Trail + Vermilion Lakes</div><div class="s">Walk from town · flat forest loop, good for elk · sunset over Mt. Rundle at the lakes</div></div><div class="act lk"><span class="pill">2 km loop + 2 km</span></div></div>
-        <div class="r"><span class="icon-tile">♨️</span><div><div class="t">Cave and Basin Marsh Loop + Sundance path <span class="pill good">❤️ voted</span></div><div class="s">~25 min walk from downtown · entry ~CA$9 · paved path to Sundance Canyon (skip the canyon loop in winter)</div></div><div class="act lk"><span class="pill">2.8 km loop</span></div></div>
-        <div class="r"><span class="icon-tile">🧊</span><div><div class="t">Johnston Canyon icewalk <span class="pill good">❤️ voted</span></div><div class="s">Roam Route 9 runs winter weekends and holidays only (check the 2026–27 schedule), or take a tour with hotel pickup · frozen waterfalls on catwalks</div></div><div class="act lk"><span class="pill">2.2–5 km</span><a class="btn sm" href="https://roamtransit.com/" target="_blank" rel="noopener">Roam bus ↗</a></div></div>
-        <div class="r"><span class="icon-tile">⛸</span><div><div class="t">Lake Louise lakeshore + skating <span class="pill good">❤️ voted</span></div><div class="s">Roam Route 8X (book ahead) or the ski shuttle on your ski day · skate the cleared rink · turn back before the far end of the lake (avalanche terrain)</div></div><div class="act lk"><span class="pill">4 km · flat</span><a class="btn sm" href="https://roamtransit.com/schedules-routes/lake-louise-banff-express-route-8x/" target="_blank" rel="noopener">Route 8X ↗</a></div></div>
-        <div class="r"><span class="icon-tile">🚡</span><div><div class="t">Sulphur Mountain <span class="pill good">❤️ voted</span></div><div class="s">Roam Route 1 · gondola up, ~1 km summit boardwalk · hiking the 5.5 km switchbacks is icy, strong hikers only</div></div><div class="act lk"><span class="pill">Gondola</span><a class="btn sm" href="https://www.pursuit.com/experiences/banff-gondola/" target="_blank" rel="noopener">Gondola ↗</a></div></div>
-      </div>
-      <div class="act lk" style="justify-content:flex-start"><a class="btn sm" href="https://www.parks.canada.ca/pn-np/ab/banff/activ/marchehiver-winterwalking" target="_blank" rel="noopener">Parks Canada winter walking ↗</a><a class="btn sm" href="https://www.banfflakelouise.com/blog/best-hikes-in-banff-and-lake-louise-in-winter" target="_blank" rel="noopener">More winter hikes ↗</a></div>
-    </div>
-
-    <div class="section-title"><h2>Day options</h2><span class="muted small">Pick one per day</span></div>
-    <div class="grid2">
-      <div class="card"><div class="card-head"><h3>Wed Dec 30</h3><span class="muted small">Arrive 4:05 PM · no hike</span></div><div class="opt"><b>A · Easy first night</b><p class="small muted">Banff Ave lights, BeaverTails, then a pub.</p></div><div class="opt"><b>B · Soak</b><p class="small muted">Roam Route 1 to the Upper Hot Springs (open evenings) after check-in.</p></div></div>
-      <div class="card"><div class="card-head"><h3>Thu Dec 31</h3><span class="muted small">New Year's Eve · full day</span></div><div class="opt"><b>A · Town classics</b><p class="small muted">Tunnel Mountain in the morning. After lunch, Bow Falls → Surprise Corner → a look inside the Fairmont Banff Springs. New Year's Eve on Banff Ave.</p></div><div class="opt"><b>B · Easy and flat</b><p class="small muted">Fenland Trail and Vermilion Lakes in the morning, then Cave and Basin and the Marsh Loop. Hot springs before the party.</p></div><div class="opt"><b>C · Splurge</b><p class="small muted">Guided Johnston Canyon icewalk with a sleigh ride (from ~CA$148, hotel pickup). Route 9 doesn't run on Thursdays, so a tour is the only no-car option.</p></div></div>
-      <div class="card"><div class="card-head"><h3>Fri Jan 1</h3><span class="muted small">New Year's Day</span></div><div class="opt"><b>A · Johnston Canyon by bus</b><p class="small muted">Route 9 ran on holidays last winter; check roamtransit.com for 2026–27. Walk to the Upper Falls if your legs feel good.</p></div><div class="opt"><b>B · Hoodoos trail</b><p class="small muted">Surprise Corner to the Hoodoos along the frozen Bow River, a gentle 3–4 hours.</p></div><div class="opt"><b>C · Recovery day</b><p class="small muted">Sleep in, walk the Sundance paved path from Cave and Basin, then the hot springs.</p></div></div>
-      <div class="card"><div class="card-head"><h3>Sat Jan 2</h3><span class="muted small">Ski day (leading vote)</span></div><div class="opt"><b>Skiers</b><p class="small muted">Free SkiBig3 shuttle, then the hot springs or a spa afterward.</p></div><div class="opt"><b>Non-skiers · A</b><p class="small muted">Roam 8X to Lake Louise: lakeshore walk, skate the lake rink, warm up at the Chateau.</p></div><div class="opt"><b>Non-skiers · B</b><p class="small muted">Stay in Banff: gondola up Sulphur Mountain and the summit boardwalk, then rent snowshoes for the Spray River trail.</p></div></div>
-      <div class="card"><div class="card-head"><h3>Sun Jan 3</h3><span class="muted small">Check out 11 AM · FlixBus 3:30 PM</span></div><div class="opt"><b>A · Quick classic</b><p class="small muted">Leave bags at the Banff Inn, walk Bow Falls → Surprise Corner (1–1.5 h), lunch on Banff Ave.</p></div><div class="opt"><b>B · Early summit</b><p class="small muted">Tunnel Mountain at first light (~8:30 AM) if you skipped it on Dec 31, then check out.</p></div><div class="opt"><b>C · Easy last walk</b><p class="small muted">The Fenland Trail loop for one more chance to see elk.</p></div></div>
-    </div>
-
-    <div class="section-title"><h2>Getting around</h2><span class="muted small">No car needed</span></div>
-    <div class="card">
-      <div class="card-head"><h3>Airport → downtown → Banff · Wed Dec 30</h3><span class="pill">Route 500 · CA$4</span></div>
-      <div class="grid2">
-        <div><p class="small"><b>Piotr, Dom, Nick, Hayden, Cole</b> · land 11:15 AM</p>
-          <ol class="tl"><li><span class="time">12:18 PM</span><span>Leave the terminal, walk 7 min to stop 2420 (YYC Airport International Terminal)</span></li><li><span class="time">12:25 PM</span><span>Calgary Transit Route 500, direction south (37 min)</span></li><li><span class="time">1:02 PM</span><span>Get off at stop 3881 (WB 4 Ave SW @ 2 St SW)</span></li><li><span class="time">~1:25 PM</span><span>Walk about 15 min to the FlixBus stop, 123 11 Ave SE</span></li><li><span class="time">2:00 PM</span><span>FlixBus to Banff, arrives 4:05 PM</span></li></ol></div>
-        <div><p class="small"><b>Michael</b> · lands 3:30 PM</p>
-          <ol class="tl"><li><span class="time">4:17 PM</span><span>Leave the terminal, walk 7 min to stop 2420</span></li><li><span class="time">4:24 PM</span><span>Calgary Transit Route 500, direction south (42 min)</span></li><li><span class="time">5:06 PM</span><span>Get off at stop 3881 (WB 4 Ave SW @ 2 St SW), downtown by 5:12 PM</span></li></ol>
-          <p class="small muted"><b>Heads up:</b> the last FlixBus to Banff leaves downtown at 4:00 PM, so there's none after this bus. Brewster Express goes straight from the airport at <b>5:00 PM</b> (Banff 7:00 PM), or from downtown at 5:35 PM (Banff 8:30 PM). It costs more than FlixBus, so check the price when booking.</p>
-          <div class="act lk" style="justify-content:flex-start"><a class="btn sm" href="https://www.pursuit.com/experiences/brewster-express/" target="_blank" rel="noopener">Brewster Express ↗</a></div></div>
-      </div>
-      <p class="small muted">Times from the Calgary Transit trip planner (checked for Tue Dec 29; recheck for Wed Dec 30). Pay the CA$4 fare on the bus or in the Calgary Transit app.</p>
-      <div class="act lk" style="justify-content:flex-start"><a class="btn sm" href="https://www.calgarytransit.com/" target="_blank" rel="noopener">Calgary Transit trip planner ↗</a></div>
-    </div>
-
-    <div class="grid2">
-      <div class="card">
-        <div class="card-head"><h3>FlixBus · Calgary ⇄ Banff</h3><span class="pill">$45</span></div>
-        <p class="small muted"><b>Wed Dec 30:</b> the last FlixBus from the airport leaves at 11:30 AM, too soon after we land at 11:15. Take Calgary Transit Route 500 from the airport to downtown (CA$4), then the <b>2:00 PM FlixBus from Downtown (11 Ave SE)</b>, arriving in Banff at 4:05 PM. Later buses leave at 3:00 and 4:00 PM.</p>
-        <p class="small muted"><b>Sun Jan 3:</b> the <b>3:30 PM bus from Banff</b> reaches the airport (Door 14, Bay 31) at 6:05 PM, about 2 hours before the 8 PM flight. US customs is done in Calgary, so the 11:00 AM bus (arrives 12:55 PM) is the safe choice if you'd rather not cut it close.</p>
-        <p class="small muted">About CA$26 out and CA$37 back, roughly $45 total. The CA$4 Route 500 fare is its own line in Costs.</p>
-        <div class="act lk" style="justify-content:flex-start"><a class="btn sm" href="https://shop.flixbus.ca/search?departureCity=e8e458e8-e334-48bd-80c6-d2d5bf3dcbd6&amp;arrivalCity=33ca383d-f2f4-4744-9ef3-d4cb4b0caa78&amp;rideDate=30.12.2026&amp;adult=1&amp;_locale=en_CA" target="_blank" rel="noopener">Dec 30 tickets ↗</a><a class="btn sm" href="https://shop.flixbus.ca/search?departureCity=33ca383d-f2f4-4744-9ef3-d4cb4b0caa78&amp;arrivalCity=e8e458e8-e334-48bd-80c6-d2d5bf3dcbd6&amp;rideDate=03.01.2027&amp;adult=1&amp;_locale=en_CA" target="_blank" rel="noopener">Jan 3 tickets ↗</a><a class="btn sm" href="https://www.yyc.com/en-us/transportation/public-transit" target="_blank" rel="noopener">Route 500 ↗</a></div>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Free ski buses from Banff</h3><span class="pill good">Free</span></div>
-        <div><p class="small muted">Lake Louise, to the hill</p><div class="times"><span>8:30–9:00 AM</span><span>10:45–11:15 AM</span></div></div>
-        <div><p class="small muted">Back to Banff</p><div class="times"><span>12:15</span><span>2:15</span><span class="key">4:45 PM</span><span>6:00</span></div></div>
-        <p class="small muted">Pickups at Banff hotels like Banff Caribou Lodge and Banff Park Lodge. Holiday times are posted mid-December.</p>
-        <div class="act lk" style="justify-content:flex-start"><a class="btn sm" href="https://www.skibig3.com/ski/ski-shuttle/" target="_blank" rel="noopener">Shuttle schedule ↗</a></div>
-      </div>
-      <div class="card">
-        <div class="card-head"><h3>Ski rentals</h3><span class="pill">$39.69/day</span></div>
-        <p class="small muted">Online Mid Performance Ski Package on SkiBig3. Your cart has it for <b>1 day on Mon Dec 14</b>, picked up at the Canmore Hub. Change it to your ski date (1 day) and a pickup spot you can reach from Banff before paying.</p>
-        <div class="act lk" style="justify-content:flex-start"><a class="btn sm" href="https://www.skibig3.com/ski/rentals/" target="_blank" rel="noopener">SkiBig3 rentals ↗</a><a class="btn sm" href="https://www.skibig3.com/ski/lift-tickets/" target="_blank" rel="noopener">Lift tickets ↗</a></div>
-      </div>
-    </div>
-    <footer class="src">
-      <span>Flight and SkiBig3 prices from your screenshots; Banff Inn $1,350 total; FlixBus times checked Nov 30, 2026.</span>
-      <a href="https://www.skibig3.com/ski/lift-tickets/" target="_blank" rel="noopener">SkiBig3</a>
-      <a href="https://shop.flixbus.ca/search?departureCity=e8e458e8-e334-48bd-80c6-d2d5bf3dcbd6&amp;arrivalCity=33ca383d-f2f4-4744-9ef3-d4cb4b0caa78&amp;rideDate=30.12.2026&amp;adult=1&amp;_locale=en_CA" target="_blank" rel="noopener">FlixBus</a>
-      <a href="https://www.skibig3.com/ski/ski-shuttle/" target="_blank" rel="noopener">Ski shuttle</a>
-      <a href="https://banffinn.com/" target="_blank" rel="noopener">Banff Inn</a>
-    </footer>
+    <details class="card plan-details">
+      <summary>Weather changes: use these swaps, not extra outings</summary>
+      <div class="opt"><b>Tunnel Mountain too icy / poor visibility</b><p class="small muted">Replace the Jan 2 hike with the Fenland loop and a short Vermilion Lakes viewpoint walk if those routes are open. Finish walking before dark. If weather is severe, stay in town.</p></div>
+      <div class="opt"><b>Lake rink, trails or 8X unavailable</b><p class="small muted">If the rink is closed but transport and trails are suitable, keep the lakeshore visit and snowshoe block. If travel or trails are unsuitable, stay in Banff for the Bow Falls / Fairmont route or an indoor break. Skip snowshoeing if the marked winter route is closed; do not improvise a summer trail.</p></div>
+      <div class="opt"><b>Hot springs closed or the queue is too long</b><p class="small muted">Use Banff Inn’s hot pool / sauna and keep the 7 PM dinner. Town skating only goes ahead on an officially open rink. An indoor break replaces it if no rink is open.</p></div>
+      <p class="small muted">Bring traction, warm layers and a headlamp. Check Parks Canada trail reports each morning. At Lake Louise, stay on the marked winter routes and open maintained rink; do not continue beyond avalanche warning signs or toward the back of the lake.</p>
+      <div class="act lk" style="justify-content:flex-start"><a class="btn sm" href="https://parks.canada.ca/pn-np/ab/banff/activ/raquette-snowshoeing/lakelouise" target="_blank" rel="noopener">Winter trail guide ↗</a><a class="btn sm" href="https://parks.canada.ca/pn-np/ab/banff/activ/marchehiver-winterwalking" target="_blank" rel="noopener">Banff walking ↗</a><a class="btn sm" href="https://parks.canada.ca/pn-np/ab/banff/sources-banff-springs/heures-hours" target="_blank" rel="noopener">Hot springs hours ↗</a></div>
+    </details>
+    <footer class="src"><span>Plan reviewed Dec 22, 2026. Vote snapshot from this site; schedules from Roam, Ski Louise and Brewster. FlixBus departures checked for the trip dates. Seats, weather and holiday rental hours still need confirmation.</span><a href="https://www.westjet.com/en-ca/manage/check-in" target="_blank" rel="noopener">Airport arrival guidance</a></footer>
   </section>
 
   <!-- COSTS -->
   <section class="view" id="v-costs" hidden>
-    <div><h1>Costs per person</h1><p class="muted">In USD. Your settings stay on your device.</p></div>
+    <div><h1>Costs per person</h1><p class="muted">In USD at the planning rate CA$1 ≈ US$0.72. Your settings stay on your device.</p></div>
     <div class="grid2">
       <div class="card">
-        <div class="field"><span class="lbl">ARE YOU SKIING? (1 DAY)</span><div class="seg" id="cDays"><button data-v="1" type="button">⛷ Skiing 1 day</button><button data-v="0" type="button">🚶 Not skiing</button></div></div>
-        <label class="toggle" for="cPass" id="passRow"><span>I have a season pass<br><span class="small muted">Ikon, or a Sunshine, Lake Louise or Norquay pass · no lift ticket to buy</span></span><span class="sw"><input type="checkbox" id="cPass"><i></i></span></label>
+        <div class="field"><label for="cTraveler">TRAVEL COSTS FOR</label><select id="cTraveler"><option value="group">Main group · $191 flight estimate</option><option value="michael">Michael · own flight + arrival shuttle</option></select></div>
+        <div class="field"><span class="lbl">ARE YOU SKIING DEC 31? (1 DAY)</span><div class="seg" id="cDays"><button data-v="1" type="button">⛷ Skiing 1 day</button><button data-v="0" type="button">🚶 Not skiing</button></div></div>
+        <label class="toggle" for="cPass" id="passRow"><span>I have a season pass<br><span class="small muted">Confirm your pass covers Lake Louise on Dec 31, including holiday blackout dates</span></span><span class="sw"><input type="checkbox" id="cPass"><i></i></span></label>
         <label class="toggle" for="cDisc" id="discRow"><span>I get 25% off my lift ticket</span><span class="sw"><input type="checkbox" id="cDisc"><i></i></span></label>
         <label class="toggle" for="cRent" id="rentRow"><span>I need ski rentals<br><span class="small muted" id="rentSub"></span></span><span class="sw"><input type="checkbox" id="cRent"><i></i></span></label>
         
-        <div class="field"><span class="lbl">OFF-SLOPE ACTIVITIES</span><div class="seg" id="cAct"><button data-v="none" type="button">None</button><button data-v="light" type="button">Light</button><button data-v="mid" type="button">Mid</button><button data-v="big" type="button">Big</button></div><span class="small muted" id="actSub"></span></div>
+        <div class="field"><span class="lbl">OFF-SLOPE ACTIVITIES</span><div class="seg" id="cAct"><button data-v="none" type="button">None</button><button data-v="light" type="button">Light</button><button data-v="mid" type="button">Mid</button><button data-v="plan" type="button">Planned</button><button data-v="big" type="button">Big</button></div><span class="small muted" id="actSub"></span></div>
         <div class="field"><span class="lbl">FOOD BUDGET</span><div class="seg" id="cFood"><button data-v="budget" type="button">Budget</button><button data-v="mid" type="button">Mid</button><button data-v="comfy" type="button">Eat out</button></div></div>
       </div>
       <div class="card bill">
         <div id="bill"></div>
-        <div class="total"><span>Total</span><b id="billTotal">$—</b></div>
+        <div class="total"><span>Known subtotal</span><b id="billTotal">$—</b></div>
+        <p class="plan-note" id="costMissing"></p>
+        <p class="small muted">Estimates, not quotes. Add baggage, reservation fees, any required park admission, NYE tickets/drinks and any price changes. The ski ticket and rental estimates must be rechecked for Dec 31.</p>
       </div>
     </div>
   </section>
 
   <!-- VOTE -->
   <section class="view" id="v-vote" hidden>
-    <div><h1>Vote</h1><p class="muted">Vote on which day we ski, and heart anything you'd do off the slopes.</p></div>
+    <div><h1>Vote</h1><p class="muted">Skiing is set for December 31. Heart the activities you would do; the itinerary shows how the votes shaped the plan.</p></div>
 
-    <div class="section-title"><h2 id="skiQTitle">Which day do you want to ski?</h2><span class="muted small" id="skiQSub">One ski day · 1-day SkiBig3 ticket $172</span></div>
-    <div class="hscroll" id="skiVote"></div>
+    <div class="section-title"><h2>Ski day is set</h2><span class="pill good">Thu Dec 31 · 1 day</span></div>
+    <div class="card"><p>Lake Louise Ski Resort on December 31, followed by New Year’s Eve in Banff. The old January date poll is closed; activity voting stays open.</p><a class="link" href="#plan">See the shared itinerary →</a></div>
 
 
     <div class="section-title"><h2>Off the slopes</h2><span class="muted small">Great for non-skiers and rest days</span></div>
@@ -491,54 +473,36 @@ footer.src{font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6p
 (function(){
 "use strict";
 /* ---------- trip data (USD unless noted) ---------- */
-const FLIX=45, RENT_DAY=39.69, GST=1.05, FX=0.72, DISC=0.25;
-const LIFT={1:172.00,2:344.00};     // SkiBig3 adult, Jan 1–3 (CAD 203 / 406)
+const FLIX_OUT_CAD=26, ROAM_RETURN_CAD=25, LOCAL_BUS_CAD=6, RENT_DAY=39.69, GST=1.05, FX=0.72, DISC=0.25;
+const SKI_DATE="Thu Dec 31";
+const LIFT={1:172.00}; // Previous estimate; re-quote for Dec 31 before buying.
 const ACT_BUDGET={                  // rough CAD budgets for off-slope plans, for skiers and non-skiers
   none:{cad:0,note:"No paid activities"},
-  light:{cad:30,note:"Hot springs and a treat"},
-  mid:{cad:85,note:"Hot springs + Banff Gondola"},
-  big:{cad:200,note:"Hot springs, gondola and a Johnston Canyon icewalk"}
+  light:{cad:30,note:"Hot springs and a treat; excludes rental gear"},
+  mid:{cad:85,note:"Partial activity allowance"},
+  plan:{cad:110,note:"Hot springs ~20 + two skate rentals ~50 + snowshoes ~30 + treat ~10 (CAD)"},
+  big:{cad:200,note:"Planned activities plus an optional paid upgrade"}
 };
 /* Flights are booked: WestJet WS1161 out, WS1166 home, $191 round trip. */
 const RET={
   w3:{label:"Sun Jan 3 · 8 PM",short:"Sun Jan 3",time:"8 PM",air:"WestJet",out:"W",back:"Sun Jan 3 · 8:00 PM → 10:15 PM",flight:191,food:5,emoji:"✈️"}
 };
-const LODGES=RET;
 const OUT={
-  P:{label:"Wed Dec 30 · 7:25 PM → 11:40 PM",air:"Porter",land:Date.UTC(2026,11,31,6,40),landTxt:"Wed Dec 30, 11:40 PM"},
   W:{label:"Wed Dec 30 · 7:00 AM → 11:15 AM",air:"WestJet",land:Date.UTC(2026,11,30,18,15),landTxt:"Wed Dec 30, 11:15 AM"}
 };
 const outOf=()=>OUT[RET[set.ret].out];
 const FOOD={budget:42,mid:55,comfy:80};   // CAD per day; budget ≈ US$30
-/* Ski-day choice. Stored in the vote's "flight" field so the existing
-   database rules keep working (the flight vote is no longer needed). */
-const SKI_FIELD="flight";
-const SINGLE={
-  "1":{label:"Fri Jan 1",note:"New Year's Day on the slopes."},
-  "2":{label:"Sat Jan 2",note:"Sleep in on New Year's Day, ski Saturday."},
-  "3":{label:"Sun Jan 3",note:"Morning only, then the bus to the airport for the 8 PM flight."}
-};
 const HOTELS={
   banffinn:{town:"banff",name:"Banff Inn",total:1350,where:"501 Banff Ave, Banff",emoji:"🏨"}
 };
-const DAYSV={
-  "1":{label:"Ski 1 day",note:"$172 ticket + GST · more time to explore Banff"},
-  "2":{label:"Ski 2 days",note:"$344 ticket + GST · two full days on the mountain"}
-};
-const SKI={
-  "12":{label:"Fri Jan 1 + Sat Jan 2",short:"Jan 1 + 2",days:[1,2],note:"Ski first, then a lazy Sunday before travel day."},
-  "13":{label:"Fri Jan 1 + Sun Jan 3",short:"Jan 1 + 3",days:[1,3],note:"Rest day in the middle for tired legs."},
-  "23":{label:"Sat Jan 2 + Sun Jan 3",short:"Jan 2 + 3",days:[2,3],note:"Sleep in on New Year's Day, then ski."}
-};
-const SKI_ALL=Object.assign({},SKI,SINGLE);   // 2-char keys = pairs, 1-char keys = single days
 const ACTS=[
   ["free","bow-falls","Bow Falls","15-min walk from town, often partly frozen"],
   ["free","banff-ave","Banff Avenue stroll","Shops, holiday lights, mountain views"],
   ["free","springs-hotel","Fairmont Banff Springs","Wander the castle hotel's lobby and terrace"],
   ["free","surprise","Surprise Corner viewpoint","The postcard view of the Banff Springs"],
-  ["free","vermilion","Vermilion Lakes at sunset","2 km from town; skate only where marked safe"],
+  ["free","vermilion","Vermilion Lakes at sunset","Viewpoint walk; no lake-ice outing in this plan"],
   ["free","tunnel","Tunnel Mountain summit","2–3 hours round trip, bring ice cleats"],
-  ["free","hoodoos","Hoodoos & Bow River trail","Flat walk with frozen-river views"],
+  ["free","hoodoos","Hoodoos & Bow River trail","Longer winter walk; check conditions and daylight"],
   ["free","fenland","Fenland Trail","Easy forest loop, good for elk"],
   ["free","rinks","Town outdoor rinks","Bring or rent skates"],
   ["free","ll-skate","Skate on Lake Louise","Cleared rink on the lake; rentals extra"],
@@ -568,12 +532,12 @@ const TASKS=[
   ["passport","Valid passport","Everyone needs one to fly into Canada",""],
   ["flight","Flights · booked","WestJet WS1161 Dec 30 7 AM · WS1166 Jan 3 8 PM · $191",""],
   ["pluscard","Bags for the flights","Carry-on and checked bags cost extra",""],
-  ["tickets","SkiBig3 lift tickets","1 day $172 + GST · not needed with a season pass",""],
-  ["rentals","Ski rentals","$39.69/day · fix the date (cart says Dec 14)",""],
-  ["airporter","FlixBus both ways","Dec 30 2 PM from downtown Calgary · Jan 3 3:30 PM to the airport",""],
-  ["super8","New Year's Eve plans","Where we ring in 2027 in Banff",""],
+  ["tickets","Dec 31 lift tickets","Lake Louise · re-quote the $172 + GST estimate; check pass blackout dates","Before trip"],
+  ["rentals","Dec 31 ski rentals","Main group: Dec 30 Banff fitting. Michael: confirm late fitting or Dec 31 resort pickup; quote separately.","Before trip"],
+  ["airporter","Airport transfers","Dec 30: main five FlixBus 2 PM; Michael Brewster 5 PM. Jan 3: proposed Brewster 2 PM → YYC 4 PM for six; confirm Michael’s flight.","Before trip"],
+  ["super8","Dec 31 dinner + NYE pubs","Reserve dinner for six at 6:30 PM; confirm pub entry / tickets","Before trip"],
   ["banff","Lodging · Banff Inn","Dec 30 – Jan 3 · $1,350 total, $225 each for 6",""],
-  ["skibus","Check holiday ski-bus times","Posted mid-December","Mid-Dec"],
+  ["skibus","Ski shuttle + Jan 1 lakeshore bus","Dec 31 Fox Inn 7:33 AM; reserve six 8X seats Jan 1 at 11:20 AM / 4:40 PM, plus skate/snowshoe rentals","Before trip"],
   ["groceries","Groceries","Stores may close Jan 1","Dec 30"]
 ];
 
@@ -600,32 +564,35 @@ let toastT=0;
 function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true;},3800);}
 
 /* ---------- settings (this device) ---------- */
-const DEF={ski:"12",ski1:"1",days:1,disc:false,pass:false,ret:"w3",act:"light",hotel:"banffinn",group:6,food:"budget",rent:false,filter:"all"};
+const DEF={traveler:"group",days:1,disc:false,pass:false,ret:"w3",act:"plan",hotel:"banffinn",group:6,food:"budget",rent:false,filter:"all"};
 let set=Object.assign({},DEF);
 try{const s=JSON.parse(localStorage.getItem("banffTripSettings3")||"null");if(s&&typeof s==="object")set=Object.assign({},DEF,s);}catch(e){}
-if(!SKI[set.ski])set.ski="12";if(!["1","2","3"].includes(set.ski1))set.ski1="1";set.ret="w3";if(!ACT_BUDGET[set.act])set.act="mid";set.hotel="banffinn";set.days=+set.days?1:0;   /* skiing is 1 day only */set.disc=!!set.disc;set.pass=!!set.pass;if(!(set.food in FOOD))set.food="mid";
+if(!["group","michael"].includes(set.traveler))set.traveler="group";set.ret="w3";if(!ACT_BUDGET[set.act])set.act="mid";set.hotel="banffinn";set.days=+set.days?1:0;   /* skiing is 1 day only */set.disc=!!set.disc;set.pass=!!set.pass;if(!(set.food in FOOD))set.food="mid";
 set.group=6;   /* fixed group size */
-try{if(localStorage.getItem("banffBudget1")!=="1"){set.food="budget";set.act="light";localStorage.setItem("banffBudget1","1");}}catch(e){}
+try{if(localStorage.getItem("banffBudget1")!=="1"){set.food="budget";localStorage.setItem("banffBudget1","1");}}catch(e){}
 function saveSet(){try{localStorage.setItem("banffTripSettings3",JSON.stringify(set));}catch(e){}}
 
 function costs(){
   const d=set.days,g=set.group;
   const rows=[
-    ["Flights",RET[set.ret].flight,"Booked · WestJet WS1161 out Dec 30, WS1166 home Jan 3"],
+    ["Flights",set.traveler==="michael"?null:RET[set.ret].flight,set.traveler==="michael"?"Self-booked; add your actual fare":"Recorded $191 estimate · WestJet WS1161 / WS1166"],
     ["Lodging",HOTELS.banffinn.total/g,"Banff Inn, $1,350 for 4 nights (Dec 30 – Jan 3), split "+g+" ways"],
-    ["FlixBus",FLIX,"Calgary ⇄ Banff"],
-    ["City bus",4*FX,"Calgary Transit Route 500, airport → downtown, CA$4"]
+    ["Arrival transfer",set.traveler==="michael"?null:FLIX_OUT_CAD*FX,set.traveler==="michael"?"Dec 30 Brewster 5 PM YYC → Banff; quote needed":"Dec 30 downtown → Banff FlixBus; budget CA$26, recheck fare"],
+    ["Airport city bus",set.traveler==="michael"?0:4*FX,set.traveler==="michael"?"Direct shuttle; no downtown transfer":"Route 500; budget CA$4, verify fare"],
+    ["Return airport shuttle",null,"Jan 3 Brewster 2 PM Banff → 4 PM YYC; quote needed"],
+    ["Jan 1 Lake Louise bus",ROAM_RETURN_CAD*FX,"Roam 8X return CA$25 + booking fee; not the ski shuttle"],
+    ["Banff local buses",LOCAL_BUS_CAD*FX,"CA$6 allowance for the hot springs; check hotel bus-pass inclusion"]
   ];
   if(d>0){
     if(set.pass)rows.push(["Lift ticket",0,"Season pass, nothing to buy"]);
     else{const base=LIFT[d],disc=set.disc?base*DISC:0;
-      rows.push(["Lift ticket",(base-disc)*GST,"SkiBig3 "+d+"-day $"+base.toFixed(0)+(set.disc?" − 25%":"")+" + 5% GST"]);}
-    rows.push(["Ski rentals",set.rent?d*RENT_DAY*GST:0,set.rent?d+" day"+(d>1?"s":"")+" × $39.69 + GST":"Not renting"]);
+      rows.push(["Lift ticket",(base-disc)*GST,"Dec 31 · estimate only · "+d+"-day $"+base.toFixed(0)+(set.disc?" − 25%":"")+" + 5% GST"]);}
+    rows.push(["Ski rentals",set.rent?(set.traveler==="michael"?null:d*RENT_DAY*GST):0,set.rent?(set.traveler==="michael"?"Late fitting or resort pickup; separate quote needed":"Dec 31 estimate: $39.69 + GST; Banff pickup Dec 30"):"Not renting"]);
     rows.push(["Ski bus",0,"Free from Banff hotels"]);
   }
   rows.push(["Activities",ACT_BUDGET[set.act].cad*FX,ACT_BUDGET[set.act].note+(set.act==="none"?"":", ~CA$"+ACT_BUDGET[set.act].cad)]);
   rows.push(["Food",RET[set.ret].food*FOOD[set.food]*FX,"~$"+Math.round(FOOD[set.food]*FX)+"/day × "+RET[set.ret].food+" days"]);
-  return {rows,total:rows.reduce((a,r)=>a+r[1],0)};
+  return {rows,total:rows.reduce((a,r)=>a+(r[1]||0),0),missing:rows.filter(r=>r[1]===null).map(r=>r[0])};
 }
 
 /* ---------- shared state (Firebase) ---------- */
@@ -737,20 +704,16 @@ function renderHome(){
     crew.append(el("span","muted small",sk+" skiing · "+ns+" not skiing"));}
 
   $("#sTotal").textContent=usd(costs().total);
-  $("#sTotalSub").textContent=set.days?"skiing "+set.days+" day"+(set.days>1?"s":""):"not skiing";
+  $("#sTotalSub").textContent="+ "+(set.traveler==="michael"?"own flight / shuttle quotes":"return shuttle quote");
   $("#sSki").textContent=set.days?set.days+" day"+(set.days>1?"s":""):"Not skiing";
-  $("#heroSub").textContent="Land "+outOf().landTxt+" · Home "+RET[set.ret].short+", "+RET[set.ret].time;
+  $("#heroSub").textContent="Dec 30 arrivals: main group 11:15 AM · Michael 3:30 PM · Home Jan 3";
   $("#sHome").textContent=RET[set.ret].short;$("#sHomeSub").textContent=RET[set.ret].air+" "+RET[set.ret].time;
-  $("#sSkiSub").textContent=set.days===2?SKI[set.ski].short:set.days===1?"Jan "+set.ski1:"Banff day trips";
+  $("#sSkiSub").textContent=set.days?SKI_DATE:"Dec 31 · town route";
 
   const dec=$("#decide");dec.replaceChildren();
-  const lead=(field,map,labelOf)=>{const counts={};Object.values(st.votes).forEach(v=>{if(v&&v[field]&&map[v[field]])counts[v[field]]=(counts[v[field]]||0)+1;});
-    const best=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];return best?{n:best[1],label:labelOf(best[0])}:null;};
-  [["⛷","Ski day",SKI_FIELD,SINGLE,k=>SINGLE[k].label]].forEach(([emo,title,field,map,labelOf])=>{
-    const r=el("div","r");r.append(el("span","icon-tile",emo));
-    const d=el("div");d.append(el("div","t",title));const L=lead(field,map,labelOf);
-    d.append(el("div","s",L?"Leading: "+L.label+" ("+L.n+" vote"+(L.n>1?"s":"")+")":"No votes yet"));r.append(d);
-    const a=el("a","btn sm","Vote");a.href="#vote";a.style.textDecoration="none";r.append(a);dec.append(r);
+  [["⛷","Ski date set",SKI_DATE+" · Lake Louise; activity votes shaped the rest"],["🚐","Michael’s arrival","Dec 30 · 3:30 PM YYC landing → proposed 5 PM direct Brewster"],["🛫","Return transfer","Jan 3 · proposed 2 PM Brewster → YYC 4 PM; fare / booking pending"]].forEach(([emo,title,sub])=>{
+    const r=el("div","r");r.append(el("span","icon-tile",emo));const d=el("div");d.append(el("div","t",title),el("div","s",sub));r.append(d);
+    const a=el("a","btn sm","Plan");a.href="#plan";r.append(a);dec.append(r);
   });
 
   const box=$("#tasks");box.replaceChildren();let doneN=0;
@@ -770,82 +733,134 @@ function renderHome(){
   $("#taskCount").textContent=doneN+" of "+TASKS.length+" done";
   $("#taskCount").className="pill"+(doneN===TASKS.length?" good":"");
 }
-function skiDaysMine(){return set.days===2?SKI[set.ski].days:set.days===1?[+set.ski1]:[];}
-function dayItems(n){
-  const mine=skiDaysMine(),ski=mine.includes(n),out=[];
-  if(n===3){
-    out.push(["11:00 AM","Check out of the hotel, leave bags"]);
-    if(set.ret==="w3"){
-      out.length=0;
-      if(ski)out.push(["8:00 AM","Check out, leave bags, ski bus"],["9:30–12:15","Ski the morning"],["12:15 PM","Ski bus back to Banff, pick up bags"]);
-      else out.push(["11:00 AM","Check out, leave bags"],["Midday","Last walk around Banff"]);
-      out.push(["3:30 PM","FlixBus from Banff to Calgary airport, arrives 6:05 PM"],["8:00 PM","Fly YYC → PHX, WestJet nonstop, land 10:15 PM"]);
-      return out;
-    }
-  }
-  if(ski)out.push(["8:30 AM","Free ski bus from a Banff hotel stop"],["9:30–4:30","Ski"+(mine.length>1?" day "+(mine.indexOf(n)+1):"")+(set.pass?" (season pass)":" (SkiBig3 ticket)")],["4:45 PM","Ski bus back to Banff"]);
-  else out.push(["All day",set.days?"Rest day: hot springs, gondola, Banff Ave":"Off-slope day: icewalk, hot springs, skating, gondola"]);
-  out.push(["Night",n===3?"No hotel booked":HOTELS[set.hotel].name]);
-  return out;
-}
+/* Activity counts read from the live Vote page on Dec 22, 2026.
+   Keep the planning snapshot separate from live votes so new hearts do not silently move a day. */
+const PLAN_VOTES={"bow-falls":3,"banff-ave":3,"springs-hotel":3,"surprise":0,"vermilion":3,"tunnel":4,"hoodoos":3,"fenland":3,"rinks":4,"ll-skate":4,"stars":1,"hot-springs":4,"cave":1,"whyte":0,"snowshoe":4,"xc":1,"fatbike":0,"bowling":0,"canmore":0,"pubs":4,"beavertails":2,"gondola":1,"johnston":0,"sleigh":1,"norquay":0,"ll-tube":0,"dogsled":2,"iceclimb":3,"spa":1};
+const PLAN_PLACEMENT={
+  "tunnel":"Jan 2 morning · everyone", "rinks":"Jan 2 afternoon · everyone, if rink open",
+  "ll-skate":"Jan 1 · everyone, if lake rink open", "hot-springs":"Jan 2 late afternoon · everyone",
+  "snowshoe":"Jan 1 Meadow Loop · everyone, conditions permitting", "pubs":"Dec 31 New Year’s Eve · everyone",
+  "bow-falls":"Dec 31 non-skiers’ walk", "banff-ave":"Arrival evening + shared meals / NYE",
+  "springs-hotel":"Dec 31 non-skiers’ walk; public areas if accessible",
+  "vermilion":"Dec 31 non-skiers; also a Jan 2 hike replacement", "fenland":"Dec 31 non-skiers; also a Jan 2 hike replacement",
+  "hoodoos":"Optional replacement walk; too long to add to the main route",
+  "iceclimb":"Opt-in replacement only: guide, transport and separate budget required",
+  "beavertails":"Optional treat during a town stop", "dogsled":"Optional replacement only: tour, transfer and extra budget",
+  "surprise":"Optional viewpoint on the non-skiers’ town route; no dedicated outing"
+};
+let planAudience="group";
+const ITINERARY=[
+  {dow:"Wed",d:"30",m:"Dec",title:"Arrive, settle in, prepare to ski",tag:"Two arrival plans",blocks:[
+    {audience:"group",title:"Piotr, Dom, Nick, Hayden & Cole",items:[
+      ["7:00 AM","Depart PHX on the recorded WestJet WS1161 itinerary; follow your own ticket."],
+      ["11:15 AM","Land at YYC. Allow time for border formalities and bags."],
+      ["~12:25 PM","Target Route 500 into downtown; verify the Dec 30 departure and terminal stop. Then walk to 123 11 Ave SE."],
+      ["1:40 PM","Be at the FlixBus stop with everyone and all bags."],
+      ["2–4:05 PM","FlixBus Calgary downtown → Banff. Walk to Banff Inn and check in around 4:30 PM."],
+      ["5–6:30 PM","Skiers: reserved Banff rental fitting for Dec 31. Others: groceries, breakfast supplies and snacks. Confirm rental shop hours in advance."],
+      ["7:30 PM","Welcome dinner near the hotel with Michael once he arrives. Keep it easy; early ski shuttle tomorrow."]]},
+    {audience:"michael",title:"Michael’s separate arrival",items:[
+      ["3:30 PM","Land at YYC on your own flight. Clear border formalities, collect bags and stay at the airport."],
+      ["By 4:30 PM","Find the Brewster desk / departure point from your ticket. Confirm Banff Inn drop-off. Do not take Route 500 downtown."],
+      ["5–7 PM","Proposed direct Brewster Express YYC → Banff. Book ahead; scheduled arrival is about 7 PM, with hotel drop-off time to confirm."],
+      ["~7:30 PM","Check in at Banff Inn and meet everyone for dinner. If delayed, message the group and eat when you arrive."],
+      ["Before bed","Have ski clothing ready. A late rental fitting/delivery must be arranged in advance; otherwise use a reserved resort pickup tomorrow."]],note:"If the 5 PM shuttle is missed, ask Brewster about seats on the published 6:30 PM departure (Banff ~8:30 PM), then 8 PM (~10 PM). These are fallbacks, not reserved seats. The group can eat first."}
+  ]},
+  {dow:"Thu",d:"31",m:"Dec",title:"Ski Lake Louise + New Year’s Eve",tag:"Ski date set by Piotr",blocks:[
+    {title:"Skiers · Piotr, Dom, Hayden & Michael",items:[
+      ["6:30 AM","Breakfast at the hotel and dress for skiing. Bring lunch/snacks, lift access and rental confirmation."],
+      ["7:20 AM","Meet outside Fox Inn & Suites for the free 7:33 AM ski shuttle; walk over from Banff Inn."],
+      ["~8:45 AM","Arrive at the resort, collect any reserved rentals and get ready. Michael: allow extra fitting time if you could not collect gear last night."],
+      ["9:30 AM–3 PM","Ski Lake Louise, with a lunch / warm-up break around noon. Check actual lift hours and your pass validity."],
+      ["3–3:30 PM","Finish skiing, return resort rentals, and get to the shuttle queue."],
+      ["3:45 PM","Return shuttle to Banff; allow about an hour plus hotel stops. Return Banff rentals if due and confirm shop closing time."]]},
+    {audience:"group",title:"Non-skiers · Nick & Cole",items:[
+      ["10 AM","Walk Banff Ave → Bow Falls → Fairmont Banff Springs public areas, subject to access. Add Surprise Corner only if the path is open and time allows."],
+      ["12:30 PM","Lunch in town."],
+      ["2–3:30 PM","Easy Fenland / Vermilion viewpoint walk if conditions suit, or stay around Banff Ave. Finish before dark; stay off lake ice."],
+      ["4:30 PM","Back at Banff Inn to meet the skiers and change."]]},
+    {title:"Everyone together",items:[
+      ["6:30 PM","New Year’s Eve dinner in Banff; reserve a table for six."],
+      ["8 PM–late","Banff Ave pubs / New Year celebrations. Confirm entry and tickets first. Walk back together; tomorrow starts late."]]}
+  ]},
+  {dow:"Fri",d:"1",m:"Jan",title:"A late start, then Lake Louise",tag:"Skating 4 · Snowshoeing 4",blocks:[
+    {title:"Everyone · lakeshore, not the ski resort",items:[
+      ["9:30 AM","Sleep in, breakfast and pack lunch. Collect pre-arranged skates / snowshoes; confirm Jan 1 opening hours beforehand."],
+      ["11:00 AM","All six at the 8X stop at Banff High School Transit Hub, 20 minutes before departure."],
+      ["11:20 AM","Reserved Roam 8X → Lake Louise lakeshore, scheduled arrival 12:12 PM."],
+      ["12:30–1:30 PM","Skate on the maintained lake rink only if officially open. Non-skaters can enjoy the near-shore views."],
+      ["1:30 PM","Lunch and warm-up break; allow a cafe stop if space is available."],
+      ["2–3:30 PM","Snowshoe the marked Meadow Loop (2.7 km), if conditions allow. Start at the east end of the lower lakeshore parking lot. Turn back early enough for the bus; no extra summit or back-of-lake hike."],
+      ["4:20 PM","All six back at the lakeshore bus stop with equipment, 20 minutes early."],
+      ["4:40 PM","Reserved 8X back to Banff; scheduled arrival 5:34 PM. Return rental gear by the agreed time."],
+      ["6:30 PM","Dinner in Banff, then a quiet evening."]]}
+  ]},
+  {dow:"Sat",d:"2",m:"Jan",title:"Tunnel Mountain, skating & a soak",tag:"Three activities · 4 votes each",blocks:[
+    {title:"Everyone · stay around Banff",items:[
+      ["8:30 AM","Breakfast and check the trail / rink reports. Pick up traction and any skate rentals."],
+      ["9:30 AM–12:30 PM","Walk to the St. Julien Road trailhead and hike Tunnel Mountain. This block includes the walk from town; aim to turn around by 11:15 if moving slowly."],
+      ["12:30 PM","Lunch and a warm-up break in town."],
+      ["2–3 PM","Town outdoor skating on an officially open rink. Return rental skates afterward."],
+      ["3:30 PM","Back to the hotel for swimsuits and towels, then Roam Route 1 toward Upper Hot Springs."],
+      ["4:30–6 PM","Upper Hot Springs, including time to queue and change. Walk-up admission; if closed or too busy, use the hotel hot pool / sauna."],
+      ["7 PM","Final group dinner. Pack tonight and check in for tomorrow’s flight when airline check-in opens."]]}
+  ]},
+  {dow:"Sun",d:"3",m:"Jan",title:"Easy morning & airport transfer",tag:"Return shuttle proposed",blocks:[
+    {title:"Everyone · no ski day or distant excursion",items:[
+      ["9 AM","Breakfast and a short Banff Ave stroll. Finish packing."],
+      ["10:30 AM","Check out before 11 AM and ask the desk to hold bags."],
+      ["11 AM","Early lunch close to the hotel."],
+      ["12:30 PM","Collect all bags, check flight status and the shuttle pickup instructions."],
+      ["12:45 PM","Ready for the confirmed pickup; hotel pickups can be earlier than the 2 PM final Banff departure."],
+      ["2–4 PM","Proposed Brewster Express Banff → YYC. Book this after checking everyone’s exact flight and the fare."],
+      ["4 PM","Scheduled YYC arrival. Allow for winter road delays, bag drop, security and US preclearance."],
+      ["8 PM","Main group: WestJet WS1166 to PHX, recorded arrival 10:15 PM. Michael flies around the same time; follow his own ticket."]],note:"The transfer and fare are not booked. If choosing the cheaper 11 AM FlixBus instead, replace this morning with a 9:45 AM checkout and be at its Banff stop by 10:40 AM; YYC arrival is 12:55 PM."}
+  ]}
+];
 function renderPlan(){
   $("#lodgeEach").textContent=usd(HOTELS.banffinn.total/set.group)+" each for "+set.group;
-  const ps=$("#planSki");ps.replaceChildren();
-  $("#planSkiField").hidden=!set.days;
-  document.querySelectorAll("#planDays button").forEach(b=>b.classList.toggle("on",+b.dataset.v===set.days));
-  $("#planSkiLbl").textContent="YOUR SKI DAY";
-  if(set.days===2)Object.entries(SKI).forEach(([k,o])=>{const b=el("button",set.ski===k?"on":null,o.short);b.type="button";b.addEventListener("click",()=>{set.ski=k;saveSet();renderAll();});ps.append(b);});
-  else ["1","2","3"].forEach(k=>{const b=el("button",set.ski1===k?"on":null,"Jan "+k);b.type="button";b.addEventListener("click",()=>{set.ski1=k;saveSet();renderAll();});ps.append(b);});
-  const DAYS=[
-    {dow:"Wed",d:"30",m:"Dec",items:[["7:00 AM","Fly PHX → YYC, WestJet nonstop"],["11:15 AM","Land in Calgary, clear customs"],["12:25 PM","Route 500 from the airport (stop 2420) to 4 Ave SW @ 2 St SW, 1:02 PM"],["~1:25 PM","Walk to the FlixBus stop, 123 11 Ave SE"],["2:00 PM","FlixBus to Banff, arrives 4:05 PM (Michael: lands 3:30 PM, Brewster Express arrives ~7 PM)"],["Evening","Check in at "+HOTELS[set.hotel].name+", groceries"],["Night",HOTELS[set.hotel].name]]},
-    {dow:"Thu",d:"31",m:"Dec",items:[["Day","Explore Banff: gondola, hot springs, Banff Ave"],["Evening","New Year's Eve in Banff 🎉"],["Night",HOTELS[set.hotel].name]]},
-    {dow:"Fri",d:"1",m:"Jan",items:dayItems(1)},
-    {dow:"Sat",d:"2",m:"Jan",items:dayItems(2)},
-    {dow:"Sun",d:"3",m:"Jan",items:dayItems(3)},
-
-  ];
+  document.querySelectorAll("#planAudience button").forEach(b=>{const on=b.dataset.v===planAudience;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));});
+  $("#planAudienceNote").textContent=planAudience==="michael"?"Michael: land Dec 30 at 3:30 PM, take the direct airport shuttle, then join every shared day. Your return flight is around the group’s time; confirm the exact departure before booking the return shuttle.":"Main arrival group: Piotr, Dom, Nick, Hayden and Cole. Michael has his own arrival tab. From the first dinner onward, shared activities include all six; Dec 31 shows both the ski and non-ski plans.";
   const box=$("#days");box.replaceChildren();
-  DAYS.filter(Boolean).forEach((day,i)=>{
-    const row=el("div","day");if(i)row.style.cssText="border-top:1px solid var(--line);padding-top:16px";
-    const dt=el("div","date");dt.append(el("span",null,day.dow));dt.append(el("b",null,day.d));dt.append(el("span",null,day.m));row.append(dt);
-    const ol=el("ol","tl");day.items.forEach(([t,x])=>{const li=el("li");li.append(el("span","time",t));li.append(el("span",null,x));ol.append(li);});
-    row.append(ol);box.append(row);});
+  ITINERARY.forEach(day=>{
+    const card=el("article","card");const head=el("div","day-heading");
+    const dt=el("div","date");dt.append(el("span",null,day.dow),el("b",null,day.d),el("span",null,day.m));
+    const title=el("div");title.append(el("h3",null,day.title),el("span","pill good",day.tag));head.append(dt,title);card.append(head);
+    day.blocks.filter(block=>!block.audience||block.audience===planAudience).forEach(block=>{
+      const section=el("section","day-block");section.append(el("h4",null,block.title));
+      const ol=el("ol","tl");block.items.forEach(([t,x])=>{const li=el("li");li.append(el("span","time",t),el("span",null,x));ol.append(li);});section.append(ol);
+      if(block.note)section.append(el("p","plan-note",block.note));card.append(section);
+    });box.append(card);
+  });
+  const ranking=$("#voteRanking");ranking.replaceChildren();
+  const live=st.conn==="live";
+  $("#voteBasisNote").textContent="Plan based on the Dec 22 snapshot below. "+(live?"Current totals are shown alongside it. New votes do not automatically move the itinerary.":"Live counts are unavailable or still connecting; these are the recorded counts, not zero votes.");
+  [...ACTS].sort((a,b)=>PLAN_VOTES[b[1]]-PLAN_VOTES[a[1]]).forEach(([,id,name])=>{
+    const row=el("div","rank-row");const d=el("div");d.append(el("b",null,name),el("div","s",PLAN_PLACEMENT[id]||"Not in the default plan · lower support; optional replacement only"));
+    const current=voters(v=>Array.isArray(v.acts)&&v.acts.includes(id)).length;
+    const n=el("div","rank-count",PLAN_VOTES[id]+" vote"+(PLAN_VOTES[id]===1?"":"s"));
+    if(live){const now=el("div","small muted","Now: "+current);n.append(now);}row.append(d,n);ranking.append(row);
+  });
 }
 function renderCosts(){
+  $("#cTraveler").value=set.traveler;
   document.querySelectorAll("#cDays button").forEach(b=>b.classList.toggle("on",+b.dataset.v===set.days));
   $("#passRow").hidden=!set.days;$("#cPass").checked=set.pass;
   $("#discRow").hidden=!set.days||set.pass;$("#cDisc").checked=set.disc;
-  $("#rentSub").textContent=set.days+" day"+(set.days>1?"s":"")+" × $39.69 + GST";
+  $("#rentSub").textContent=set.traveler==="michael"?"Dec 31 · quote late fitting / resort pickup separately":"Dec 31 · estimated $39.69 + GST, recheck before booking";
   document.querySelectorAll("#cFood button").forEach(b=>b.classList.toggle("on",b.dataset.v===set.food));
   document.querySelectorAll("#cAct button").forEach(b=>b.classList.toggle("on",b.dataset.v===set.act));
-  $("#actSub").textContent=ACT_BUDGET[set.act].note+(set.act==="none"?"":" · ~US$"+Math.round(ACT_BUDGET[set.act].cad*FX));
+  $("#actSub").textContent=ACT_BUDGET[set.act].note+(set.act==="none"?"":" · ~US$"+Math.round(ACT_BUDGET[set.act].cad*FX))+(ACT_BUDGET[set.act].cad<ACT_BUDGET.plan.cad?". Below the planned CA$110 allowance; bring your own gear or skip paid activities.":"");
   $("#rentRow").hidden=!set.days;
 
   $("#cRent").checked=set.rent;
-  const {rows,total}=costs();const box=$("#bill");box.replaceChildren();
-  rows.forEach(([a,b,c])=>{const l=el("div","line");const d=el("div");d.append(el("span",null,a));d.append(el("small",null,c));l.append(d);l.append(el("span","amt",b?usd(b):"$0"));box.append(l);});
+  const {rows,total,missing}=costs();const box=$("#bill");box.replaceChildren();
+  rows.forEach(([a,b,c])=>{const l=el("div","line");const d=el("div");d.append(el("span",null,a));d.append(el("small",null,c));l.append(d);l.append(el("span","amt",b===null?"TBD":b?usd(b):"$0"));box.append(l);});
   $("#billTotal").textContent=usd(total);
+  $("#costMissing").textContent="Not a final total. Still to add: "+missing.join(", ")+". The old $45 round-trip FlixBus estimate does not cover the proposed transfers.";
 }
 function renderVote(){
   const myV=myVote();
-  const sv=$("#skiVote");sv.replaceChildren();
-  const nd=set.days,opts=nd===1?SINGLE:SKI;
-      if(!nd){sv.append(el("div","empty","You're set to not skiing, so there's nothing to pick here. Switch to “Skiing 1 day” on the Plan or Costs page to vote."));}
-  else Object.entries(opts).forEach(([k,o])=>{
-    const mine=myV[SKI_FIELD]===k;
-    const c=el("div","card fl"+(mine?" mine":""));
-    c.append(el("h3",null,o.label));c.append(el("p","small muted",o.note));
-    const row=el("div","row");const ws=voters(v=>v[SKI_FIELD]===k);
-    const left=el("div");left.style.cssText="display:flex;align-items:center;gap:8px";
-    if(ws.length){const s=el("span","stack");ws.slice(0,6).forEach(w=>s.append(avatar(w)));left.append(s);}
-    left.append(el("span","small muted",ws.length?ws.length+" vote"+(ws.length>1?"s":""):"No votes"));row.append(left);
-    const b=el("button","btn sm"+(mine?" primary":""),mine?"Your pick ✓":"Pick");b.type="button";
-    b.addEventListener("click",()=>{
-      if(!mine){if(nd===1)set.ski1=k;else set.ski=k;saveSet();}
-      saveMyVote(v=>{v[SKI_FIELD]=v[SKI_FIELD]===k?null:k;v.days=String(nd);});
-    });
-    row.append(b);c.append(row);sv.append(c);
-  });
   const fbx=$("#actFilter");fbx.replaceChildren();
   [["all","All"],["free","Free"],["cheap","Cheap"],["splurge","Splurge"],["top","Most loved"]].forEach(([k,lab])=>{
     const c=el("button","chip"+(set.filter===k?" on":""));c.type="button";
@@ -882,7 +897,9 @@ function renderAll(){renderMe();renderLive();renderHome();renderPays();renderPla
 
 /* ---------- controls ---------- */
 const onSet=()=>{saveSet();renderAll();};
-document.querySelectorAll("#cDays button, #planDays button").forEach(b=>b.addEventListener("click",()=>{set.days=+b.dataset.v;onSet();}));
+document.querySelectorAll("#planAudience button").forEach(b=>b.addEventListener("click",()=>{planAudience=b.dataset.v;renderPlan();}));
+$("#cTraveler").addEventListener("change",e=>{set.traveler=e.target.value;onSet();});
+document.querySelectorAll("#cDays button").forEach(b=>b.addEventListener("click",()=>{set.days=+b.dataset.v;onSet();}));
 $("#cDisc").addEventListener("change",e=>{set.disc=e.target.checked;onSet();});
 $("#cPass").addEventListener("change",e=>{set.pass=e.target.checked;onSet();});
 
@@ -982,3 +999,4 @@ show();renderAll();
 </script>
 </body>
 </html>
+
