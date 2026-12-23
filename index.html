@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Banff New Year's Trip</title>
-<meta name="description" content="Our Banff and Lake Louise New Year's ski trip: plan, costs, votes and ideas.">
+<meta name="description" content="Our Banff and Lake Louise New Year's ski trip: itinerary, packing list and costs.">
 <meta property="og:title" content="Banff New Year's Trip">
 <meta property="og:description" content="Ski Lake Louise, sleep in Banff. Ski December 31, explore together, and follow Michael’s separate arrival plan.">
 <meta name="theme-color" content="#0b1120">
@@ -55,7 +55,7 @@ h3{font-size:1rem;font-weight:700}
 .av{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font-size:.78rem;font-weight:800;color:#fff;flex:none}
 main{padding:16px max(16px,env(safe-area-inset-right,0px)) calc(var(--tabbar) + env(safe-area-inset-bottom,0px) + 28px) max(16px,env(safe-area-inset-left,0px))}
 .view{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);
   padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));
   background:color-mix(in srgb,var(--surface) 92%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;text-decoration:none;color:var(--muted);font-size:.7rem;font-weight:700;border-radius:12px}
@@ -93,9 +93,6 @@ main{padding:16px max(16px,env(safe-area-inset-right,0px)) calc(var(--tabbar) + 
 .seg{display:flex;background:var(--chip);border-radius:14px;padding:4px;gap:4px;overflow-x:auto;scrollbar-width:none}
 .seg button{flex:1 0 auto;border:0;background:transparent;border-radius:10px;padding:8px 10px;font-weight:700;font-size:.84rem;color:var(--muted);white-space:nowrap}
 .seg button.on{background:var(--accent);color:var(--accent-ink);box-shadow:0 0 18px -6px rgba(124,196,255,.7)}
-.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.84rem;display:inline-flex;gap:7px;align-items:center}
-.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:700;background:var(--chip);color:var(--muted)}
 .pill.good{background:var(--accent-soft);color:var(--accent-2)}
 .pill.sun{background:var(--sun-soft);color:var(--sun)}
@@ -147,14 +144,7 @@ main{padding:16px max(16px,env(safe-area-inset-right,0px)) calc(var(--tabbar) + 
 .check.on svg{visibility:visible}
 .r.done .t{text-decoration:line-through;color:var(--muted)}
 .due{color:var(--sun);font-weight:800;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase}
-.mk{width:12px;height:12px;flex:none;display:inline-block}
-.mk.free{border-radius:50%;background:var(--green)}
-.mk.cheap{background:var(--blue);border-radius:2px}
-.mk.splurge{background:var(--black);transform:rotate(45deg) scale(.82)}
 .icon-tile{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--chip)}
-.heart{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 11px;display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.84rem;font-variant-numeric:tabular-nums}
-.heart svg{width:17px;height:17px}
-.heart.on{background:#3a1d2c;border-color:#5c2b42;color:#ff8fb1}
 
 /* Flight cards */
 .hscroll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none}
@@ -193,17 +183,34 @@ main{padding:16px max(16px,env(safe-area-inset-right,0px)) calc(var(--tabbar) + 
 .plan-details summary{cursor:pointer;font-family:var(--display);font-weight:700}
 .plan-details[open] summary{margin-bottom:12px}
 .plan-details .rows{margin-top:10px}
-.rank-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
-.rank-row:first-child{border-top:0}
-.rank-row .s{font-size:.8rem;color:var(--muted);margin-top:3px}
-.rank-count{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accent-2);font-weight:800}
-#voteBasisNote{font-size:.8rem;color:var(--muted)}
 @media(max-width:480px){.day-heading h3{font-size:1rem}.day-heading .date{min-width:54px}.plan-summary .seg{flex-wrap:wrap}.plan-summary .seg button{white-space:normal}}
+
+/* Food, drink and shops in the itinerary */
+.food{display:flex;flex-direction:column;gap:12px}
+.food > div{display:flex;flex-direction:column;gap:6px}
+.food b{font-size:.88rem}
+.food p{font-size:.85rem;color:var(--muted)}
+.food .act.lk{justify-content:flex-start}
+
+/* Packing list */
+#packWho{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:640px){#packWho{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#packWho small{display:block;font-weight:600;font-size:.72rem;opacity:.85;font-variant-numeric:tabular-nums}
+.bar-track{height:10px;border-radius:999px;background:var(--chip);overflow:hidden}
+.bar-track i{display:block;height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .2s}
+.pack-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pack-list{display:flex;flex-direction:column}
+.packrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:11px 0;min-height:44px}
+.packrow:first-child{border-top:0}
+.packrow .t{display:block;font-weight:700}
+.packrow .s{display:block;font-size:.82rem;color:var(--muted)}
+.packrow .s.who{color:var(--accent-2);font-weight:700}
+.packrow[aria-checked=true] .t{text-decoration:line-through;color:var(--muted)}
 
 /* Costs */
 .field{display:flex;flex-direction:column;gap:8px}
 .field > label,.field > .lbl{font-size:.78rem;font-weight:800;color:var(--muted);letter-spacing:.03em}
-select,textarea,input[type=text],input[type=password]{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#0f1729;width:100%}
+select,input[type=text],input[type=password]{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#0f1729;width:100%}
 .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;font-size:.9rem}
 .sw{position:relative;width:46px;height:28px;flex:none}
 .sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
@@ -221,13 +228,7 @@ select,textarea,input[type=text],input[type=password]{border:1px solid var(--lin
 .total{display:flex;justify-content:space-between;align-items:baseline;background:var(--accent-soft);color:var(--accent-2);border-radius:16px;padding:14px 16px}
 .total b{font-size:1.8rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 
-/* Ideas */
-.composer textarea{resize:vertical;min-height:84px}
-.composer .bar{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.idea{display:flex;gap:12px}
-.idea .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.idea .meta{display:flex;gap:8px;align-items:center;font-size:.78rem;color:var(--muted);flex-wrap:wrap}
-.idea .text{white-space:pre-wrap;overflow-wrap:anywhere}
+/* Empty states */
 .empty{border:1.5px dashed var(--line);border-radius:var(--r);padding:22px;text-align:center;color:var(--muted)}
 
 /* Sheet & toast */
@@ -337,7 +338,7 @@ footer.src{font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6p
     </div>
 
     <div class="card">
-      <div class="card-head"><h2>Trip at a glance</h2><a class="link" href="#vote">Vote →</a></div>
+      <div class="card-head"><h2>Trip at a glance</h2><a class="link" href="#plan">Full itinerary →</a></div>
       <div class="rows" id="decide"></div>
     </div>
 
@@ -358,19 +359,13 @@ footer.src{font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6p
     <div><h1>The itinerary</h1><p class="muted">December 30, 2026 – January 3, 2027 · Six people · Four nights at Banff Inn · No rental car</p></div>
     <div class="card plan-summary">
       <div class="card-head"><h2>One shared plan</h2><span class="pill good">Skiing · Thu Dec 31</span></div>
-      <p>Ski day is set for December 31. The remaining days prioritize the activity votes, with time for meals, travel and warming up. Michael joins the group on the first evening.</p>
+      <p>Ski day is set for December 31. The other days follow the group’s favorite activities, with time for meals, travel and warming up. Michael joins the group on the first evening.</p>
       <div class="plan-facts"><span class="pill">Dec 30 · Arrive</span><span class="pill">Dec 31 · Ski + NYE</span><span class="pill">Jan 1 · Lake Louise</span><span class="pill">Jan 2 · Banff</span><span class="pill">Jan 3 · Fly home</span></div>
       <div class="seg" id="planAudience" role="group" aria-label="Whose itinerary?"><button type="button" data-v="group" aria-pressed="true">Main group</button><button type="button" data-v="michael" aria-pressed="false">Michael</button></div>
       <p class="small muted" id="planAudienceNote"></p>
       <p class="small muted">All times are local Mountain time. Activity blocks are planning targets; transport times are published schedules, not reservations. No airport transfers are booked yet.</p>
     </div>
     <div class="plan-days" id="days" aria-live="polite"></div>
-
-    <details class="card plan-details" id="voteBasis">
-      <summary>Why these activities? See all 29 vote totals</summary>
-      <p class="small">All six activities with 4 votes have a place: Tunnel Mountain, both skating ideas, snowshoeing, hot springs and pubs. The 3-vote town sights fit the non-skiers’ December 31 route. Guided ice climbing also has 3 votes, but requires a guide, a separate budget and a half/full-day slot; it stays an opt-in replacement, not an extra stop.</p>
-      <p id="voteBasisNote"></p><div id="voteRanking"></div>
-    </details>
 
     <div class="section-title"><h2>Book these to make it work</h2><span class="muted small">Times first, then tickets</span></div>
     <div class="card">
@@ -384,11 +379,29 @@ footer.src{font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6p
       <p class="plan-note">The previous 3:30 PM FlixBus reaches YYC at 6:05 PM, leaving only 1 h 55 m before the 8 PM flight. The proposed shuttle gives 4 hours. Lower-cost fallback: the 11 AM FlixBus → YYC 12:55 PM, with an early checkout and a long airport wait. Choose one return service when booking; neither is booked.</p>
     </div>
 
+    <details class="card plan-details" id="eat">
+      <summary>Food, drink, groceries and essentials: the full list</summary>
+      <p class="small muted">Banff Inn is at 501 Banff Ave, so lower street numbers are closer to downtown. Prices are in CA$, before 5% GST and tip. Hours and prices are as listed on Dec 22, 2026; check them before you go, especially Dec 31 and Jan 1. Many happy hours and daily specials pause over the holidays.</p>
+      <div class="rows" id="places"></div>
+    </details>
+
+    <details class="card plan-details">
+      <summary>Dec 30 grocery list: breakfasts and packed lunches</summary>
+      <p class="small muted">Buy for two early breakfasts, the Dec 31 ski lunch and the Jan 1 lake lunch. The hotel lists Keurig machines but no fridge, and a microwave only in its Loft Suite, so choose food that needs neither unless the front desk says otherwise.</p>
+      <ul class="small">
+        <li><b>Breakfast:</b> bagels or bread, peanut butter, jam, bananas, instant oatmeal cups, muffins, juice boxes</li>
+        <li><b>Packed lunch:</b> wraps or buns, hard cheese, cured meat or hummus, apples, sandwich bags</li>
+        <li><b>Pocket snacks:</b> granola bars, trail mix, jerky, chocolate, electrolyte packets</li>
+        <li><b>Room:</b> coffee pods, tea, hot chocolate, chips, paper plates and cutlery</li>
+        <li><b>Skip bottled water:</b> Banff tap water is good, so refill your own bottle</li>
+      </ul>
+    </details>
+
     <details class="card plan-details">
       <summary>Transport, flights and hotel details</summary>
       <div class="rows">
         <div class="r"><span class="icon-tile">✈️</span><div><div class="t">Main group flights · WestJet</div><div class="s">WS1161 · Dec 30, 7:00 AM PHX → 11:15 AM YYC<br>WS1166 · Jan 3, 8:00 PM YYC → 10:15 PM PHX<br>$191 round trip as recorded. Check your own ticket for times and baggage. Michael booked separately.</div></div><div class="act lk"><a class="btn sm" href="https://www.westjet.com/en-us/manage" target="_blank" rel="noopener">Manage flight ↗</a></div></div>
-        <div class="r"><span class="icon-tile">🏨</span><div><div class="t">Banff Inn · Dec 30 – Jan 3</div><div class="s">501 Banff Ave · $1,350 total · <span id="lodgeEach">$225 each for 6</span><br>Check-in from 4 PM; checkout by 11 AM. Ask the desk to hold bags on departure day.</div></div><div class="act lk"><a class="btn sm" href="https://banffinn.com/" target="_blank" rel="noopener">Hotel ↗</a><a class="btn sm" href="https://www.google.com/maps/search/?api=1&amp;query=Banff+Inn%2C+501+Banff+Ave%2C+Banff%2C+AB" target="_blank" rel="noopener">Map ↗</a></div></div>
+        <div class="r"><span class="icon-tile">🏨</span><div><div class="t">Banff Inn · Dec 30 – Jan 3</div><div class="s">501 Banff Ave · $1,350 total · <span id="lodgeEach">$225 each for 6</span><br>Check-in from 4 PM; checkout by 11 AM. Bring photo ID and a credit card. Ask the desk to hold bags on departure day.<br>Hot pool, sauna and steam room; free ski storage; Carlito’s Pizzaria on site, 5–11 PM. No breakfast service or guest laundry is listed.</div></div><div class="act lk"><a class="btn sm" href="https://banffinn.com/" target="_blank" rel="noopener">Hotel ↗</a><a class="btn sm" href="https://www.google.com/maps/search/?api=1&amp;query=Banff+Inn%2C+501+Banff+Ave%2C+Banff%2C+AB" target="_blank" rel="noopener">Map ↗</a></div></div>
         <div class="r"><span class="icon-tile">🚍</span><div><div class="t">Main group · Route 500 + FlixBus</div><div class="s">Aim for Route 500 around 12:25 PM, then walk from 4 Ave SW / 2 St SW to 123 11 Ave SE. Be at FlixBus by 1:40 PM for the 2 PM departure; Banff arrival 4:05 PM. The city-bus time is an estimate: check Dec 30 service and the terminal boarding stop. If delayed, rebook an available later coach before leaving YYC.</div></div><div class="act lk"><a class="btn sm" href="https://www.calgarytransit.com/" target="_blank" rel="noopener">City bus ↗</a><a class="btn sm" href="https://shop.flixbus.ca/search?departureCity=e8e458e8-e334-48bd-80c6-d2d5bf3dcbd6&amp;arrivalCity=33ca383d-f2f4-4744-9ef3-d4cb4b0caa78&amp;rideDate=30.12.2026&amp;adult=5&amp;_locale=en_CA" target="_blank" rel="noopener">Dec 30 coach ↗</a></div></div>
         <div class="r"><span class="icon-tile">🚐</span><div><div class="t">Michael’s arrival + everyone’s return · Brewster</div><div class="s">Dec 30: 5 PM YYC → 7 PM Banff. Jan 3: 2 PM Banff → 4 PM YYC. Published winter 2026–27 times; price and seats need confirmation. Specify Banff Inn and check the actual hotel pickup/drop-off.</div></div><div class="act lk"><a class="btn sm" href="https://www.pursuit.com/experiences/brewster-express/" target="_blank" rel="noopener">Schedule / quote ↗</a></div></div>
         <div class="r"><span class="icon-tile">⛷</span><div><div class="t">Dec 31 · Free Lake Louise ski shuttle</div><div class="s">Be at Fox Inn &amp; Suites by 7:20 AM for the 7:33 AM pickup. Return from the resort at 3:45 PM, leaving time to change before NYE. Published Dec 4, 2026 schedule; verify before travel. This bus serves the ski resort, not the lakeshore.</div></div><div class="act lk"><a class="btn sm" href="https://www.skilouise.com/getting-here/by-shuttle/" target="_blank" rel="noopener">Ski shuttle ↗</a><a class="btn sm" href="https://www.skibig3.com/ski/rentals/" target="_blank" rel="noopener">Rentals ↗</a></div></div>
@@ -404,7 +417,36 @@ footer.src{font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6p
       <p class="small muted">Bring traction, warm layers and a headlamp. Check Parks Canada trail reports each morning. At Lake Louise, stay on the marked winter routes and open maintained rink; do not continue beyond avalanche warning signs or toward the back of the lake.</p>
       <div class="act lk" style="justify-content:flex-start"><a class="btn sm" href="https://parks.canada.ca/pn-np/ab/banff/activ/raquette-snowshoeing/lakelouise" target="_blank" rel="noopener">Winter trail guide ↗</a><a class="btn sm" href="https://parks.canada.ca/pn-np/ab/banff/activ/marchehiver-winterwalking" target="_blank" rel="noopener">Banff walking ↗</a><a class="btn sm" href="https://parks.canada.ca/pn-np/ab/banff/sources-banff-springs/heures-hours" target="_blank" rel="noopener">Hot springs hours ↗</a></div>
     </details>
-    <footer class="src"><span>Plan reviewed Dec 22, 2026. Vote snapshot from this site; schedules from Roam, Ski Louise and Brewster. FlixBus departures checked for the trip dates. Seats, weather and holiday rental hours still need confirmation.</span><a href="https://www.westjet.com/en-ca/manage/check-in" target="_blank" rel="noopener">Airport arrival guidance</a></footer>
+    <footer class="src"><span>Plan reviewed Dec 22, 2026. Schedules from Roam, Ski Louise and Brewster. Food, pub and shop details from each venue, Banff &amp; Lake Louise Tourism and <a href="https://www.taximike.com/new-years.html" target="_blank" rel="noopener">Taxi Mike’s New Year’s Eve list</a>. FlixBus departures checked for the trip dates. Seats, weather and holiday rental hours still need confirmation.</span><a href="https://www.westjet.com/en-ca/manage/check-in" target="_blank" rel="noopener">Airport arrival guidance</a></footer>
+  </section>
+
+  <!-- PACK -->
+  <section class="view" id="v-pack" hidden>
+    <div><h1>Packing list</h1><p class="muted">Pick your name and tick what you’re bringing. Banff in early January can drop below −20 °C, so the warm layers matter most.</p></div>
+    <div class="card">
+      <div class="seg" id="packWho" role="group" aria-label="Whose packing list?"></div>
+      <div id="packTop">
+        <div class="card-head"><h2 id="packTitle"></h2><span class="pill" id="packCount"></span></div>
+        <div class="bar-track" aria-hidden="true"><i id="packBar"></i></div>
+        <div class="pack-tools">
+          <label class="toggle" for="packLeft"><span class="sw"><input type="checkbox" id="packLeft"><i></i></span><span>Only show what’s left</span></label>
+          <button class="btn sm" type="button" id="packClear">Untick all</button>
+        </div>
+      </div>
+      <p class="small muted" id="packNote"></p>
+    </div>
+    <div id="packLists" style="display:flex;flex-direction:column;gap:16px"></div>
+    <div class="card">
+      <h2>Leave these at home</h2>
+      <p class="small">Cannabis and CBD: legal to buy in Alberta at 18+, but illegal to carry across the border in either direction. Pepper spray made for self-defense is prohibited in Canada. Pocketknives and multi-tools can’t go in a carry-on. Finish fresh fruit and meat before flying home.</p>
+    </div>
+    <div class="card">
+      <h2>Laundry in Banff</h2>
+      <p class="small"><b>Banff Inn doesn’t list guest laundry</b> on its amenities page. Ask the front desk about a paid valet service: <a class="link" href="tel:+14037628844">(403) 762-8844</a>.</p>
+      <p class="small">The nearest laundromat we found is <b>Cascade Coin Laundry</b>, on the lower level of Cascade Shops, 317 Banff Ave. It has self-service machines and wash &amp; fold. Listed hours: Mon–Sat 10 AM–8 PM, Sun 10 AM–6 PM. The mall closes at 5 PM on Dec 31. Start a load at least 90 minutes before closing.</p>
+      <p class="small">For four nights, this list should get you through without it. If you need a wash, Saturday Jan 2 at lunchtime fits the plan best.</p>
+      <div class="act lk" style="justify-content:flex-start"><a class="btn sm" href="https://cascadeshops.com/directory/cascade-coin-laundry/" target="_blank" rel="noopener">Laundry hours ↗</a><a class="btn sm" href="tel:+15877203377">Call (587) 720-3377</a></div>
+    </div>
   </section>
 
   <!-- COSTS -->
@@ -430,29 +472,6 @@ footer.src{font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6p
     </div>
   </section>
 
-  <!-- VOTE -->
-  <section class="view" id="v-vote" hidden>
-    <div><h1>Vote</h1><p class="muted">Skiing is set for December 31. Heart the activities you would do; the itinerary shows how the votes shaped the plan.</p></div>
-
-    <div class="section-title"><h2>Ski day is set</h2><span class="pill good">Thu Dec 31 · 1 day</span></div>
-    <div class="card"><p>Lake Louise Ski Resort on December 31, followed by New Year’s Eve in Banff. The old January date poll is closed; activity voting stays open.</p><a class="link" href="#plan">See the shared itinerary →</a></div>
-
-
-    <div class="section-title"><h2>Off the slopes</h2><span class="muted small">Great for non-skiers and rest days</span></div>
-    <div class="chips" id="actFilter"></div>
-    <div class="card"><div class="rows" id="acts"></div></div>
-  </section>
-
-  <!-- IDEAS -->
-  <section class="view" id="v-ideas" hidden>
-    <div><h1>Ideas</h1><p class="muted">Restaurants, New Year's Eve plans, what to pack — anything.</p></div>
-    <form class="card composer" id="ideaForm">
-      <label for="ideaText" class="lbl small muted">New idea</label>
-      <textarea id="ideaText" maxlength="400" placeholder="Where should we be at midnight on New Year's Eve?"></textarea>
-      <div class="bar"><span class="small muted num" id="ideaCount">0 / 400</span><button class="btn primary" type="submit" id="ideaPost">Post</button></div>
-    </form>
-    <div id="ideas" style="display:flex;flex-direction:column;gap:12px"></div>
-  </section>
 </main>
 
 <nav class="tabbar" id="tabNav" aria-label="Main"></nav>
@@ -460,7 +479,7 @@ footer.src{font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6p
 <div class="scrim" id="nameSheet" hidden>
   <form class="sheet" id="nameForm" role="dialog" aria-modal="true" aria-labelledby="nameTitle">
     <h2 id="nameTitle">What should we call you?</h2>
-    <p class="muted small">Your name shows next to your votes and ideas. No account needed.</p>
+    <p class="muted small">Your name shows on the guest list and on bookings you claim. No account needed.</p>
     <input type="text" id="nameInput" maxlength="24" placeholder="e.g. Sam" autocomplete="nickname">
     <div id="pwBox" hidden style="flex-direction:column;gap:6px"><label for="pwInput" class="small muted">Piotr is the trip admin. Enter the admin password.</label><input type="password" id="pwInput" autocomplete="current-password"></div>
     <button class="btn sm" type="button" id="signOutBtn" hidden style="align-self:flex-start">Sign out of admin</button>
@@ -495,38 +514,161 @@ const FOOD={budget:42,mid:55,comfy:80};   // CAD per day; budget ≈ US$30
 const HOTELS={
   banffinn:{town:"banff",name:"Banff Inn",total:1350,where:"501 Banff Ave, Banff",emoji:"🏨"}
 };
-const ACTS=[
-  ["free","bow-falls","Bow Falls","15-min walk from town, often partly frozen"],
-  ["free","banff-ave","Banff Avenue stroll","Shops, holiday lights, mountain views"],
-  ["free","springs-hotel","Fairmont Banff Springs","Wander the castle hotel's lobby and terrace"],
-  ["free","surprise","Surprise Corner viewpoint","The postcard view of the Banff Springs"],
-  ["free","vermilion","Vermilion Lakes at sunset","Viewpoint walk; no lake-ice outing in this plan"],
-  ["free","tunnel","Tunnel Mountain summit","2–3 hours round trip, bring ice cleats"],
-  ["free","hoodoos","Hoodoos & Bow River trail","Longer winter walk; check conditions and daylight"],
-  ["free","fenland","Fenland Trail","Easy forest loop, good for elk"],
-  ["free","rinks","Town outdoor rinks","Bring or rent skates"],
-  ["free","ll-skate","Skate on Lake Louise","Cleared rink on the lake; rentals extra"],
-  ["free","stars","Stargazing","A few minutes outside town"],
-  ["cheap","hot-springs","Banff Upper Hot Springs","~CA$20, door tickets only, Roam Route 1"],
-  ["cheap","cave","Cave and Basin","~CA$9, where the national park began"],
-  ["cheap","whyte","Whyte Museum","Art and Rockies history"],
-  ["cheap","snowshoe","Snowshoe rental","~CA$20–30/day, trails near town"],
-  ["cheap","xc","Cross-country skiing","Groomed trails near town"],
-  ["cheap","fatbike","Fat-bike rental","Big-tire bikes on snowy trails"],
-  ["cheap","bowling","High Rollers bowling","Bowling, pizza and drinks"],
-  ["cheap","canmore","Canmore day trip","Cheap Roam Route 3 bus"],
-  ["cheap","pubs","Banff Ave pubs","Drinking age in Alberta is 18"],
-  ["cheap","beavertails","BeaverTails & hot chocolate","A Canadian classic"],
-  ["splurge","gondola","Banff Gondola / Nightrise","~CA$55–70, light show after dark"],
-  ["splurge","johnston","Johnston Canyon icewalk","~CA$80–110 with pickup, frozen waterfalls"],
-  ["splurge","sleigh","Icewalk + sleigh ride","From ~CA$148"],
-  ["splurge","norquay","Norquay snow tubing","Night tubing, combos from ~CA$143"],
-  ["splurge","ll-tube","Lake Louise tube park","Easy add-on on a ski day"],
-  ["splurge","dogsled","Dog sledding","Out of Canmore, usually over CA$150"],
-  ["splurge","iceclimb","Intro ice climbing","Guided, once-in-a-lifetime"],
-  ["splurge","spa","Hotel spa day","Splurge level"]
+/* Food, drink, shops and essentials. [id, name, details, map search]. Used by the day cards (ITINERARY food) and the full list. */
+const PLACES=[
+  ["Groceries",[
+    ["iga","IGA Banff","318 Marten St · 7 AM–10 PM daily · (403) 762-5378 · the closer store to the hotel","IGA, 318 Marten St, Banff, AB"],
+    ["nesters","Nesters Market","122 Bear St · downtown · grab-and-go meals · (403) 762-3663 · listed hours conflict, so call","Nesters Market, 122 Bear St, Banff, AB"]]],
+  ["Breakfast and coffee",[
+    ["eltoro","El Toro","429 Banff Ave · near the hotel · breakfast 7–11 AM, $7.99 special · Tex-Mex dinners · (403) 762-2520","El Toro, 429 Banff Ave, Banff, AB"],
+    ["whitebark","Whitebark Cafe","401 Banff Ave · 6:30 AM–6 PM · coffee and baked goods","Whitebark Cafe, 401 Banff Ave, Banff, AB"],
+    ["evergreen","Evergreen","459 Banff Ave · near the hotel · sit-down breakfast, pricier","Evergreen Restaurant, 459 Banff Ave, Banff, AB"],
+    ["wildflour","Wild Flour Bakery","211 Bear St · 7 AM–5 PM · soup, sandwiches, pastries","Wild Flour Bakery, 211 Bear St, Banff, AB"],
+    ["tooloulous","Tooloulou’s","204 Caribou St · big Cajun breakfasts, also lunch and dinner · says it’s open Dec 31 and Jan 1 · (403) 762-2633","Tooloulou's, 204 Caribou St, Banff, AB"],
+    ["evelyns","Evelyn’s Coffee","215 Banff Ave · coffee and baking","Evelyn's Coffee Bar, 215 Banff Ave, Banff, AB"],
+    ["mooncrest","Mooncrest Café","201 Lynx St · 7 AM–4 PM · Hot Chocolate Trail stop","Banff Park Lodge, 201 Lynx St, Banff, AB"]]],
+  ["Cheap eats",[
+    ["hankki","Hankki","206 Buffalo St · Korean street food, bowls under $15","Hankki, 206 Buffalo St, Banff, AB"],
+    ["poutine","Banff Poutine","223 Bear St · about $15","Banff Poutine, 223 Bear St, Banff, AB"],
+    ["shawarma","Banff Shawarma","Cascade Shops, 317 Banff Ave, lower level","Banff Shawarma, 317 Banff Ave, Banff, AB"],
+    ["ramen","Ramen Arashi","Sundance Mall, 215 Banff Ave · ramen around $20","Ramen Arashi, 215 Banff Ave, Banff, AB"],
+    ["onigiri","Yama Onigiri","Rice balls from about $8","Yama Onigiri, Banff, AB"],
+    ["sushihouse","Banff Sushi House","Quick conveyor sushi, some plates under $5","Sushi House Banff, Banff, AB"]]],
+  ["Dinner for six",[
+    ["carlitos","Carlito’s Pizzaria","Inside Banff Inn · 5–11 PM · pizza, burgers, poutine · (403) 762-3388","Carlito's Pizzaria, 501 Banff Ave, Banff, AB"],
+    ["tavern","Bear Street Tavern","211 Bear St · pizza · listed 11:30 AM–9 PM · Dec 31: regular menu until 11 PM, no cover · (403) 762-2021","Bear Street Tavern, 211 Bear St, Banff, AB"],
+    ["spaghetti","The Old Spaghetti Factory","Cascade Shops, 2nd floor · good for groups · (403) 760-2779","Old Spaghetti Factory, 317 Banff Ave, Banff, AB"],
+    ["jugemu","Jugemu","108 Banff Ave · Japanese · open Dec 31 and Jan 1, noon–10:30 PM · (403) 985-2811","Jugemu, 108 Banff Ave, Banff, AB"],
+    ["balkan","Balkan","120 Banff Ave · Greek · Dec 31: 3 courses $60, 4:30–8:30 PM · (403) 762-3454","Balkan Restaurant, 120 Banff Ave, Banff, AB"],
+    ["coyotes","Coyotes","206 Caribou St · southwestern · Dec 31: 3 courses $69 · (403) 762-3963","Coyotes, 206 Caribou St, Banff, AB"],
+    ["crave","Crave","Banff Park Lodge, 201 Lynx St · Dec 31: buffet $69 with DJ from 8 PM · (403) 760-3255","Crave, 201 Lynx St, Banff, AB"],
+    ["nourish","Nourish","211 Bear St · vegetarian and vegan · Dec 31: 5 courses $70 · (403) 760-3933","Nourish Bistro, 211 Bear St, Banff, AB"]]],
+  ["Pubs and bars · 18+",[
+    ["elk","Elk & Oarsman","119 Banff Ave · happy hour 2–5 PM and 9 PM–close · Dec 31: regular menu until 10 PM, live music, no cover · (403) 762-4616","Elk & Oarsman, 119 Banff Ave, Banff, AB"],
+    ["brewing","Banff Ave Brewing Co.","110 Banff Ave · beer brewed on site · Dec 31: live music then DJ, $5 from 9 PM · (403) 762-1003","Banff Ave Brewing Co, 110 Banff Ave, Banff, AB"],
+    ["rollers","High Rollers","110 Banff Ave · bowling, pizza, beer · Dec 31: dinner bookings until 8 PM with no cover, party $40 from 9 PM · (403) 760-5300","High Rollers, 110 Banff Ave, Banff, AB"],
+    ["gate","St. James’s Gate","207 Wolf St · Irish pub · Dec 31: live music, $10 after 9 PM · (403) 762-9355","St James's Gate, 207 Wolf St, Banff, AB"],
+    ["rose","Rose & Crown","202 Banff Ave · live music nightly · happy hour 2–5 PM · Dec 31: $40 ticket, from 8 PM · (403) 762-2121","Rose & Crown, 202 Banff Ave, Banff, AB"],
+    ["brewhouse","Canadian Brewhouse","317 Banff Ave · sports bar · Dec 31: DJs 10 PM–2 AM, $25 online or $30 at the door · (403) 778-9681","Canadian Brewhouse, 317 Banff Ave, Banff, AB"],
+    ["threebears","Three Bears Brewery","205 Bear St · brewery with a full kitchen · happy hour 3–5 PM · (403) 985-8038","Three Bears Brewery, 205 Bear St, Banff, AB"],
+    ["beaver","The Beaver","433 Banff Ave · closest bar to the hotel · happy hour 4–6 PM, $9 poutine · (403) 762-4499","Beaver Bar, 433 Banff Ave, Banff, AB"]]],
+  ["At Lake Louise",[
+    ["tenpeaks","Lodge of the Ten Peaks","Ski resort base, Dec 31 · cafeteria, sushi and coffee; no lift ticket needed","Lake Louise Ski Resort, Lake Louise, AB"],
+    ["pantry","The Guide’s Pantry","Fairmont Chateau, by the lobby, Jan 1 · grab-and-go food","Fairmont Chateau Lake Louise, Lake Louise, AB"],
+    ["lakeview","Lakeview Lounge","Fairmont Chateau, Jan 1 · sit-down lunch, visitors welcome, pricey · reserve: (403) 522-3511","Lakeview Lounge, Fairmont Chateau Lake Louise, AB"]]],
+  ["Liquor stores · 18+",[
+    ["liquordepot","Liquor Depot Cascade","202 Wolf St · 10 AM–10 PM · (403) 762-2518","Liquor Depot, 202 Wolf St, Banff, AB"],
+    ["sidestreet","Sidestreet Liquor","119 Banff Ave · 11 AM–midnight · (403) 760-7666","Sidestreet Liquor Store, 119 Banff Ave, Banff, AB"]]],
+  ["Pharmacy, laundry and help",[
+    ["rexall","Rexall pharmacy","Cascade Shops, 317 Banff Ave · Mon–Sat 9 AM–9 PM, Sun 10 AM–9 PM; mall closes 5 PM Dec 31 · (403) 762-2245","Rexall, 317 Banff Ave, Banff, AB"],
+    ["laundry","Cascade Coin Laundry","Cascade Shops, 317 Banff Ave, lower level · Mon–Sat 10 AM–8 PM, Sun 10 AM–6 PM · (587) 720-3377","Cascade Coin Laundry, 317 Banff Ave, Banff, AB"],
+    ["hospital","Mineral Springs Hospital","305 Lynx St · emergency department open 24 hours · (403) 762-2222 · life-threatening: 911","Mineral Springs Hospital, 305 Lynx St, Banff, AB"],
+    ["taxi","Banff taxi","(403) 762-0000 · for icy nights or heavy bags; expect waits on Dec 31",""]]]
 ];
-const TIER={free:"Free",cheap:"Cheap",splurge:"Splurge"};
+const PLACE={};PLACES.forEach(([,list])=>list.forEach(p=>{PLACE[p[0]]=p;}));
+const mapUrl=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+
+/* Packing list. Item ids are saved with people's ticks, so don't rename them; labels can change. "ski" shows to skiers only. */
+const PACKERS=[["piotr","Piotr",true],["dom","Dom",true],["nick","Nick",false],["hayden","Hayden",true],["cole","Cole",false],["michael","Michael",true]];
+const PACK=[
+  {title:"Documents and money",items:[
+    ["passport","Passport","Check today that it’s valid for the whole trip"],
+    ["entry","Entry papers, if you need them","Not a US citizen? Check Canada’s eTA or visa rules, and bring your US re-entry documents"],
+    ["license","Driver’s license","Second photo ID, handy for pubs"],
+    ["creditcard","Credit card","The hotel asks for photo ID and a credit card. No foreign-transaction fee is best"],
+    ["cash","A little Canadian cash","CA$20–40 for city buses, laundry and tips"],
+    ["insurance","Travel medical insurance details","Many US health plans cover little or nothing in Canada"],
+    ["tickets","Flight, bus and shuttle tickets","Saved offline on your phone"],
+    ["copies","Photo of your passport","Keep it separate from the original; don’t post it here"]]},
+  {title:"Warm layers",sub:"Three layers beat one thick one. Avoid cotton next to your skin.",items:[
+    ["jacket","Insulated waterproof jacket","Wear it on the plane to save bag space"],
+    ["snowpants","Snow pants","For skiing, snowshoeing and skating"],
+    ["basetop","Thermal tops × 2–3","Merino or synthetic"],
+    ["basebottom","Thermal bottoms × 2",""],
+    ["fleece","Fleece or wool mid-layer × 2",""],
+    ["puffy","Light puffy or vest","Goes under the jacket on the coldest days"],
+    ["socks","Warm wool socks × 5","A dry pair for every day"],
+    ["mitts","Waterproof insulated mitts or gloves","Mitts are warmer"],
+    ["liners","Thin liner gloves","So you can use your phone without bare hands"],
+    ["beanie","Warm hat that covers your ears",""],
+    ["gaiter","Neck gaiter or balaclava","Covers your face in wind"],
+    ["boots","Insulated waterproof winter boots","With grip. Sneakers won’t do for snowshoeing"]]},
+  {title:"Everyday clothes",items:[
+    ["tops","Tops × 3–4","Long sleeves and a sweater"],
+    ["pants","Pants or jeans × 2","For town only; wet denim freezes"],
+    ["underwear","Underwear × 6","One spare"],
+    ["sleepwear","Sleepwear","You’re sharing rooms"],
+    ["nyefit","New Year’s Eve outfit","Smart casual, warm enough to walk home in"],
+    ["shoes","Indoor shoes","For restaurants, pubs and the plane"],
+    ["swimsuit","Swimsuit","Upper Hot Springs and the hotel hot pool"],
+    ["sandals","Sandals or flip-flops","Pool deck and hot springs"]]},
+  {title:"Walks, skating and snowshoeing",items:[
+    ["daypack","Daypack, 15–25 L","For layers, lunch and water"],
+    ["traction","Ice cleats that slip over boots","For Tunnel Mountain; you can also rent them in Banff"],
+    ["headlamp","Headlamp","It gets dark around 5 PM. Charge it or bring batteries"],
+    ["bottle","Insulated bottle or thermos","Plain bottles can freeze. Empty it before airport security"],
+    ["warmers","Hand and toe warmers","At least two pairs a day"],
+    ["sunglasses","Sunglasses","Snow glare is strong"],
+    ["sunscreen","Sunscreen, SPF 30+","Small bottle for a carry-on"],
+    ["lipbalm","Lip balm with SPF",""],
+    ["towel","Quick-dry towel","Hot springs; the hotel provides towels for its own pool"],
+    ["wetbag","Plastic or dry bag","For wet swimsuits and gloves"],
+    ["skates","Ice skates, if you own them","Fixed blades only in a carry-on. Otherwise rent"]]},
+  {title:"Ski day · Dec 31",ski:true,items:[
+    ["liftpass","Lift ticket or season pass","Check that your pass covers Dec 31"],
+    ["rentalconf","Rental confirmation","Plus your height, weight and shoe size for the fitting"],
+    ["helmet","Ski helmet","Own or rent"],
+    ["goggles","Ski goggles","With a low-light lens if you have one. Often not included in rentals"],
+    ["skisocks","Thin ski socks","One pair per boot, no doubling up"],
+    ["ownskis","Own skis, boots or board","Only if you’re not renting. Check WestJet’s bag fee first"],
+    ["skipocket","Pocket snacks and tissues","Granola bars survive the cold best"]]},
+  {title:"Toiletries and health",items:[
+    ["meds","Personal medicines","In original packaging, in your carry-on, with a few extra days’ supply"],
+    ["painkillers","Pain relief","For sore legs, headaches and Jan 1"],
+    ["coldmeds","Cold, allergy and stomach medicine",""],
+    ["blister","Blister plasters","Rental boots and long walks"],
+    ["toothbrush","Toothbrush and toothpaste",""],
+    ["deodorant","Deodorant",""],
+    ["shampoo","Shampoo, conditioner and body wash","Or use the hotel’s"],
+    ["moisturizer","Moisturizer and hand cream","Mountain air is very dry"],
+    ["razor","Razor and hair things","Brush, ties, product"],
+    ["contacts","Glasses, contacts and solution","Bring a spare pair"],
+    ["personalcare","Personal care items","Whatever you’d rather not hunt for at 11 PM"],
+    ["earplugs","Earplugs and sleep mask","Shared rooms and a loud New Year’s Eve"],
+    ["sanitizer","Hand sanitizer and tissues",""]]},
+  {title:"Phone and electronics",items:[
+    ["charger","Phone charger and cable","Canada uses the same plugs as the US"],
+    ["powerbank","Power bank","Carry-on only. Cold drains phones fast"],
+    ["roaming","Canada roaming or eSIM","Check your plan before you land"],
+    ["headphones","Headphones",""],
+    ["camera","Camera and spare battery","Keep the spare in an inside pocket"]]},
+  {title:"Bags and flight",items:[
+    ["bag","Suitcase or duffel with a name tag","Check your WestJet bag allowance"],
+    ["liquids","Clear liquids bag","Containers of 100 ml / 3.4 oz or less"],
+    ["planesnacks","Flight snacks and an empty bottle",""],
+    ["pillow","Neck pillow or eye mask","For the 7 AM flight and the buses"],
+    ["laundrybag","Laundry bag","Keeps damp and dirty clothes apart"],
+    ["tote","Foldable tote","For groceries and souvenirs"]]},
+  {title:"Shared gear",shared:true,sub:"One of each is enough for the group. Tick it only if you’re bringing it.",items:[
+    ["firstaid","First-aid kit",""],
+    ["powerstrip","Power strip","Few outlets, lots of phones"],
+    ["speaker","Small Bluetooth speaker","Keep it low after 10 PM"],
+    ["games","Cards or a travel game",""],
+    ["detergent","Laundry detergent sheets","For a sink wash or the laundromat"],
+    ["cooler","Soft cooler bag","For groceries, since no fridge is listed"],
+    ["opener","Bottle opener and corkscrew","Checked bag only"],
+    ["cutlery","Reusable plates and cutlery","For breakfasts in the room"],
+    ["tripod","Phone tripod","Group photos"],
+    ["tape","Duct tape and safety pins","For broken gear"]]},
+  {title:"Before you leave home",sub:"Not things to pack, but easy to forget.",items:[
+    ["checkin","Check in online","Usually opens 24 hours before the flight"],
+    ["offline","Download offline maps and this plan","Signal is patchy in the mountains"],
+    ["bank","Tell your bank you’re traveling",""],
+    ["forecast","Check the Banff and Lake Louise forecast","The night before; change your layers to suit"],
+    ["emergency","Share your plans with someone at home",""],
+    ["house","Heating, trash, plants, pets, locks",""],
+    ["alarm","Set two alarms",""]]}
+];
 /* Task ids are fixed by the database rules; labels can change. */
 const TASKS=[
   ["passport","Valid passport","Everyone needs one to fly into Canada",""],
@@ -550,8 +692,7 @@ const ICONS={
   home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
   plan:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
   costs:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/>',
-  vote:'<path d="M20.8 6.6a5 5 0 0 0-8.8-2.1 5 5 0 0 0-8.8 2.1c-.6 4.5 4.6 8.6 8.8 12.4 4.2-3.8 9.4-7.9 8.8-12.4z"/>',
-  ideas:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V17h5.2v-1.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
+  pack:'<path d="M6 10a6 6 0 0 1 12 0v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M9.5 4.5V3h5v1.5M9 10h6M9 21v-6h6v6"/>',
   check:'<path d="m5 12 5 5 9-10"/>',
   peak:'<path d="m3 19 6.5-11 3.5 6 2-3 6 8z" fill="#fff" stroke="none"/><path d="m9.5 8 1.6 2.7L9.5 10 8 10.7z" fill="#22355f" stroke="none"/>'
 };
@@ -564,7 +705,7 @@ let toastT=0;
 function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true;},3800);}
 
 /* ---------- settings (this device) ---------- */
-const DEF={traveler:"group",days:1,disc:false,pass:false,ret:"w3",act:"plan",hotel:"banffinn",group:6,food:"budget",rent:false,filter:"all"};
+const DEF={traveler:"group",days:1,disc:false,pass:false,ret:"w3",act:"plan",hotel:"banffinn",group:6,food:"budget",rent:false};
 let set=Object.assign({},DEF);
 try{const s=JSON.parse(localStorage.getItem("banffTripSettings3")||"null");if(s&&typeof s==="object")set=Object.assign({},DEF,s);}catch(e){}
 if(!["group","michael"].includes(set.traveler))set.traveler="group";set.ret="w3";if(!ACT_BUDGET[set.act])set.act="mid";set.hotel="banffinn";set.days=+set.days?1:0;   /* skiing is 1 day only */set.disc=!!set.disc;set.pass=!!set.pass;if(!(set.food in FOOD))set.food="mid";
@@ -600,7 +741,7 @@ const FIREBASE_CONFIG={apiKey:"AIzaSyDJKMCT-zHJrOPTJmAA9_Owi3hTcsGLmwg",authDoma
 const FB_VER="10.12.2";
 const ADMIN_EMAIL="piotr@piotrexplores.com";
 const isPiotr=n=>String(n||"").trim().toLowerCase()==="piotr";
-const st={admin:false,auth:null,authM:null,me:null,nick:null,votes:{},ideas:[],tasks:{},pays:{},payErr:false,fs:null,loaded:false,conn:"connecting"};
+const st={admin:false,auth:null,authM:null,me:null,nick:null,votes:{},tasks:{},pays:{},payErr:false,packs:{},packLive:false,fs:null,loaded:false,conn:"connecting"};
 try{const n=localStorage.getItem("banffTripNick");if(n)st.nick=n.slice(0,24);}catch(e){}
 const myVote=()=>(st.me&&st.votes[st.me])||{};
 const voters=pred=>Object.values(st.votes).filter(v=>v&&v.who&&pred(v)).map(v=>v.who);
@@ -615,7 +756,7 @@ function queueWrite(path,fn){
     chains[path]=null;})();
 }
 function ready(){
-  if(!st.fs){toast("Can't reach the shared votes right now.");return false;}
+  if(!st.fs){toast("Can't reach the shared trip data right now.");return false;}
   if(!st.nick){openName();return false;}
   return true;
 }
@@ -666,7 +807,7 @@ function setTask(id,patch){
 }
 
 /* ---------- navigation ---------- */
-const VIEWS=[["home","Home"],["plan","Plan"],["costs","Costs"],["vote","Vote"],["ideas","Ideas"]];
+const VIEWS=[["home","Home"],["plan","Itinerary"],["pack","Packing list"],["costs","Costs"]];
 function buildNav(box){VIEWS.forEach(([id,label])=>{const a=el("a","tab");a.href="#"+id;a.dataset.view=id;a.innerHTML=svg(id);a.append(el("span",null,label));box.append(a);});}
 buildNav($("#tabNav"));buildNav($("#sideNav"));
 document.querySelectorAll("[data-icon]").forEach(n=>{n.innerHTML=svg(n.dataset.icon,0);});
@@ -696,8 +837,8 @@ function renderHome(){
   const going=voters(v=>v.rsvp==="in"||v.rsvp==="noski"),maybes=voters(v=>v.rsvp==="maybe");
   if(!going.length&&!maybes.length)crew.append(el("span","muted small","No one has answered yet. Be the first!"));
   const tagOf=w=>RSVP_TAG[(st.votes[w.uid]||{}).rsvp]||"";
-  const rm=(p,w)=>{if(!st.admin||w.uid===st.me)return;const x=el("button","link","×");x.type="button";x.title="Remove "+(w.n||"this person")+"'s votes";x.style.cssText="font-size:1rem;margin-left:2px;color:var(--muted)";
-    x.addEventListener("click",()=>{if(window.confirm("Remove all of "+(w.n||"this person")+"'s votes?"))queueWrite("votes/"+w.uid,()=>st.fs.del("votes/"+w.uid));});p.append(x);};
+  const rm=(p,w)=>{if(!st.admin||w.uid===st.me)return;const x=el("button","link","×");x.type="button";x.title="Remove "+(w.n||"this person")+"'s answer";x.style.cssText="font-size:1rem;margin-left:2px;color:var(--muted)";
+    x.addEventListener("click",()=>{if(window.confirm("Remove "+(w.n||"this person")+" from the list?"))queueWrite("votes/"+w.uid,()=>st.fs.del("votes/"+w.uid));});p.append(x);};
   going.forEach(w=>{const p=el("span","person");p.append(avatar(w));p.append(el("span",null,nameOf(w)+" "+tagOf(w)));rm(p,w);crew.append(p);});
   maybes.forEach(w=>{const p=el("span","person");p.append(avatar(w));p.append(el("span",null,nameOf(w)+" · maybe"));p.style.opacity=".7";rm(p,w);crew.append(p);});
   if(going.length){const sk=voters(v=>v.rsvp==="in").length,ns=voters(v=>v.rsvp==="noski").length;
@@ -711,9 +852,9 @@ function renderHome(){
   $("#sSkiSub").textContent=set.days?SKI_DATE:"Dec 31 · town route";
 
   const dec=$("#decide");dec.replaceChildren();
-  [["⛷","Ski date set",SKI_DATE+" · Lake Louise; activity votes shaped the rest"],["🚐","Michael’s arrival","Dec 30 · 3:30 PM YYC landing → proposed 5 PM direct Brewster"],["🛫","Return transfer","Jan 3 · proposed 2 PM Brewster → YYC 4 PM; fare / booking pending"]].forEach(([emo,title,sub])=>{
+  [["⛷","Ski date set",SKI_DATE+" · Lake Louise Ski Resort"],["🚐","Michael’s arrival","Dec 30 · 3:30 PM YYC landing → proposed 5 PM direct Brewster"],["🛫","Return transfer","Jan 3 · proposed 2 PM Brewster → YYC 4 PM; fare / booking pending"]].forEach(([emo,title,sub])=>{
     const r=el("div","r");r.append(el("span","icon-tile",emo));const d=el("div");d.append(el("div","t",title),el("div","s",sub));r.append(d);
-    const a=el("a","btn sm","Plan");a.href="#plan";r.append(a);dec.append(r);
+    const a=el("a","btn sm","Itinerary");a.href="#plan";r.append(a);dec.append(r);
   });
 
   const box=$("#tasks");box.replaceChildren();let doneN=0;
@@ -733,32 +874,24 @@ function renderHome(){
   $("#taskCount").textContent=doneN+" of "+TASKS.length+" done";
   $("#taskCount").className="pill"+(doneN===TASKS.length?" good":"");
 }
-/* Activity counts read from the live Vote page on Dec 22, 2026.
-   Keep the planning snapshot separate from live votes so new hearts do not silently move a day. */
-const PLAN_VOTES={"bow-falls":3,"banff-ave":3,"springs-hotel":3,"surprise":0,"vermilion":3,"tunnel":4,"hoodoos":3,"fenland":3,"rinks":4,"ll-skate":4,"stars":1,"hot-springs":4,"cave":1,"whyte":0,"snowshoe":4,"xc":1,"fatbike":0,"bowling":0,"canmore":0,"pubs":4,"beavertails":2,"gondola":1,"johnston":0,"sleigh":1,"norquay":0,"ll-tube":0,"dogsled":2,"iceclimb":3,"spa":1};
-const PLAN_PLACEMENT={
-  "tunnel":"Jan 2 morning · everyone", "rinks":"Jan 2 afternoon · everyone, if rink open",
-  "ll-skate":"Jan 1 · everyone, if lake rink open", "hot-springs":"Jan 2 late afternoon · everyone",
-  "snowshoe":"Jan 1 Meadow Loop · everyone, conditions permitting", "pubs":"Dec 31 New Year’s Eve · everyone",
-  "bow-falls":"Dec 31 non-skiers’ walk", "banff-ave":"Arrival evening + shared meals / NYE",
-  "springs-hotel":"Dec 31 non-skiers’ walk; public areas if accessible",
-  "vermilion":"Dec 31 non-skiers; also a Jan 2 hike replacement", "fenland":"Dec 31 non-skiers; also a Jan 2 hike replacement",
-  "hoodoos":"Optional replacement walk; too long to add to the main route",
-  "iceclimb":"Opt-in replacement only: guide, transport and separate budget required",
-  "beavertails":"Optional treat during a town stop", "dogsled":"Optional replacement only: tour, transfer and extra budget",
-  "surprise":"Optional viewpoint on the non-skiers’ town route; no dedicated outing"
-};
 let planAudience="group";
 const ITINERARY=[
-  {dow:"Wed",d:"30",m:"Dec",title:"Arrive, settle in, prepare to ski",tag:"Two arrival plans",blocks:[
+  {dow:"Wed",d:"30",m:"Dec",title:"Arrive, settle in, prepare to ski",tag:"Two arrival plans",food:[
+    ["Lunch on the way","Buy food at the airport before Route 500. The bus connections leave little time for a sit-down meal.",[],"group"],
+    ["Snack on the way","Buy food at the airport before the 5 PM shuttle. Dinner is around 7:30 PM.",[],"michael"],
+    ["Groceries","Do the big shop tonight. IGA is the closer store to the hotel, and Jan 1 hours aren’t confirmed for either one.",["iga","nesters"]],
+    ["Welcome dinner · 7:30 PM","Carlito’s is in the hotel and listed as open until 11 PM, so a late shuttle still works. Call ahead for six.",["carlitos","eltoro"]],
+    ["Drinks, if anyone has energy","The Beaver is a short walk from the hotel.",["beaver"]],
+    ["Forgot something?","Pharmacy and basics at Rexall; beer and wine at the liquor store.",["rexall","liquordepot"]]
+  ],blocks:[
     {audience:"group",title:"Piotr, Dom, Nick, Hayden & Cole",items:[
       ["7:00 AM","Depart PHX on the recorded WestJet WS1161 itinerary; follow your own ticket."],
       ["11:15 AM","Land at YYC. Allow time for border formalities and bags."],
       ["~12:25 PM","Target Route 500 into downtown; verify the Dec 30 departure and terminal stop. Then walk to 123 11 Ave SE."],
       ["1:40 PM","Be at the FlixBus stop with everyone and all bags."],
       ["2–4:05 PM","FlixBus Calgary downtown → Banff. Walk to Banff Inn and check in around 4:30 PM."],
-      ["5–6:30 PM","Skiers: reserved Banff rental fitting for Dec 31. Others: groceries, breakfast supplies and snacks. Confirm rental shop hours in advance."],
-      ["7:30 PM","Welcome dinner near the hotel with Michael once he arrives. Keep it easy; early ski shuttle tomorrow."]]},
+      ["5–6:30 PM","Skiers: reserved Banff rental fitting for Dec 31. Others: groceries at IGA for breakfasts, packed lunches and snacks. Confirm rental shop hours in advance."],
+      ["7:30 PM","Welcome dinner at Carlito’s, inside Banff Inn, with Michael once he arrives. Keep it easy; early ski shuttle tomorrow."]]},
     {audience:"michael",title:"Michael’s separate arrival",items:[
       ["3:30 PM","Land at YYC on your own flight. Clear border formalities, collect bags and stay at the airport."],
       ["By 4:30 PM","Find the Brewster desk / departure point from your ticket. Confirm Banff Inn drop-off. Do not take Route 500 downtown."],
@@ -766,9 +899,17 @@ const ITINERARY=[
       ["~7:30 PM","Check in at Banff Inn and meet everyone for dinner. If delayed, message the group and eat when you arrive."],
       ["Before bed","Have ski clothing ready. A late rental fitting/delivery must be arranged in advance; otherwise use a reserved resort pickup tomorrow."]],note:"If the 5 PM shuttle is missed, ask Brewster about seats on the published 6:30 PM departure (Banff ~8:30 PM), then 8 PM (~10 PM). These are fallbacks, not reserved seats. The group can eat first."}
   ]},
-  {dow:"Thu",d:"31",m:"Dec",title:"Ski Lake Louise + New Year’s Eve",tag:"Ski date set by Piotr",blocks:[
+  {dow:"Thu",d:"31",m:"Dec",title:"Ski Lake Louise + New Year’s Eve",tag:"Ski date set by Piotr",food:[
+    ["Early breakfast","Eat in the room. Whitebark lists a 6:30 AM opening, which leaves time for a quick coffee before the 7:20 AM shuttle meet-up.",["whitebark"]],
+    ["Skiers’ lunch","Pack one to save money, or use the cafeteria at the base. Go before noon or after 1 PM to miss the rush.",["tenpeaks"]],
+    ["Non-skiers’ lunch","Cheap and central, near the walking route.",["hankki","poutine","wildflour"]],
+    ["New Year’s Eve dinner · 6:30 PM","These three list their regular menu tonight and no dinner cover, so they suit the food budget best. Reserve now for six.",["elk","tavern","rollers"]],
+    ["Set-menu dinners","Balkan’s early Greek dinner is $60; Coyotes and the Crave buffet are $69. Book ahead.",["balkan","coyotes","crave"]],
+    ["Midnight","Elk & Oarsman has live music and no cover. Banff Ave Brewing is $5 from 9 PM, St. James’s Gate is $10 after 9 PM, and Rose & Crown is a $40 ticket. Bring your passport or driver’s license: 18+.",["elk","brewing","gate","rose"]],
+    ["Buy drinks early","Cascade Shops closes at 5 PM today, and other stores may close early.",["liquordepot"]]
+  ],blocks:[
     {title:"Skiers · Piotr, Dom, Hayden & Michael",items:[
-      ["6:30 AM","Breakfast at the hotel and dress for skiing. Bring lunch/snacks, lift access and rental confirmation."],
+      ["6:30 AM","Breakfast in your room from last night’s groceries, then dress for skiing. Bring lunch/snacks, lift access and rental confirmation."],
       ["7:20 AM","Meet outside Fox Inn & Suites for the free 7:33 AM ski shuttle; walk over from Banff Inn."],
       ["~8:45 AM","Arrive at the resort, collect any reserved rentals and get ready. Michael: allow extra fitting time if you could not collect gear last night."],
       ["9:30 AM–3 PM","Ski Lake Louise, with a lunch / warm-up break around noon. Check actual lift hours and your pass validity."],
@@ -783,7 +924,12 @@ const ITINERARY=[
       ["6:30 PM","New Year’s Eve dinner in Banff; reserve a table for six."],
       ["8 PM–late","Banff Ave pubs / New Year celebrations. Confirm entry and tickets first. Walk back together; tomorrow starts late."]]}
   ]},
-  {dow:"Fri",d:"1",m:"Jan",title:"A late start, then Lake Louise",tag:"Skating 4 · Snowshoeing 4",blocks:[
+  {dow:"Fri",d:"1",m:"Jan",title:"A late start, then Lake Louise",tag:"Skating + snowshoeing",food:[
+    ["Breakfast","Tooloulou’s says it’s open as usual on Jan 1. Be seated by 9:30 AM to make the 11 AM bus meet-up, or eat in the room.",["tooloulous"]],
+    ["Lake Louise lunch","Bring a packed lunch. For hot drinks and grab-and-go food, use the Guide’s Pantry in the Chateau. Lakeview Lounge is the sit-down option; reserve ahead.",["pantry","lakeview"]],
+    ["Dinner · 6:30 PM","Jugemu says it’s open Jan 1, noon–10:30 PM, with its regular menu. Tooloulou’s is the backup.",["jugemu","tooloulous"]],
+    ["Holiday hours","Assume other kitchens and stores may be closed or on short hours today. Call before walking over.",[]]
+  ],blocks:[
     {title:"Everyone · lakeshore, not the ski resort",items:[
       ["9:30 AM","Sleep in, breakfast and pack lunch. Collect pre-arranged skates / snowshoes; confirm Jan 1 opening hours beforehand."],
       ["11:00 AM","All six at the 8X stop at Banff High School Transit Hub, 20 minutes before departure."],
@@ -795,7 +941,14 @@ const ITINERARY=[
       ["4:40 PM","Reserved 8X back to Banff; scheduled arrival 5:34 PM. Return rental gear by the agreed time."],
       ["6:30 PM","Dinner in Banff, then a quiet evening."]]}
   ]},
-  {dow:"Sat",d:"2",m:"Jan",title:"Tunnel Mountain, skating & a soak",tag:"Three activities · 4 votes each",blocks:[
+  {dow:"Sat",d:"2",m:"Jan",title:"Tunnel Mountain, skating & a soak",tag:"Hike, skate, hot springs",food:[
+    ["Breakfast","El Toro is close to the hotel and lists breakfast 7–11 AM, with a $7.99 special. Check that the special runs over the holidays.",["eltoro","evergreen"]],
+    ["Lunch","Quick and cheap after the hike.",["hankki","poutine","shawarma"]],
+    ["Laundry, if needed","Put a load on during lunch; Banff Shawarma is in the same building.",["laundry"]],
+    ["Warm-up treat","Banff’s Hot Chocolate Trail runs until Feb 7. Mooncrest’s cup is $6.50.",["mooncrest","evelyns"]],
+    ["Final dinner · 7 PM","Pizza at Bear Street Tavern (listed closing time 9 PM), or a brewery meal at Three Bears. Reserve for six.",["tavern","threebears"]],
+    ["Last pints","Keep it short: pack tonight.",["gate","brewing"]]
+  ],blocks:[
     {title:"Everyone · stay around Banff",items:[
       ["8:30 AM","Breakfast and check the trail / rink reports. Pick up traction and any skate rentals."],
       ["9:30 AM–12:30 PM","Walk to the St. Julien Road trailhead and hike Tunnel Mountain. This block includes the walk from town; aim to turn around by 11:15 if moving slowly."],
@@ -805,7 +958,11 @@ const ITINERARY=[
       ["4:30–6 PM","Upper Hot Springs, including time to queue and change. Walk-up admission; if closed or too busy, use the hotel hot pool / sauna."],
       ["7 PM","Final group dinner. Pack tonight and check in for tomorrow’s flight when airline check-in opens."]]}
   ]},
-  {dow:"Sun",d:"3",m:"Jan",title:"Easy morning & airport transfer",tag:"Return shuttle proposed",blocks:[
+  {dow:"Sun",d:"3",m:"Jan",title:"Easy morning & airport transfer",tag:"Return shuttle proposed",food:[
+    ["Breakfast · 9 AM","Close to the hotel, so there’s time to finish packing. Use up leftover groceries first.",["eltoro","whitebark"]],
+    ["Early lunch · 11 AM","Both are on the way back up Banff Ave. Carlito’s only opens in the evening.",["whitebark","shawarma"]],
+    ["For the shuttle and airport","Pick up sandwiches and snacks, and carry an empty bottle through security. Allow time for dinner at YYC before the 8 PM flight.",["iga"]]
+  ],blocks:[
     {title:"Everyone · no ski day or distant excursion",items:[
       ["9 AM","Breakfast and a short Banff Ave stroll. Finish packing."],
       ["10:30 AM","Check out before 11 AM and ask the desk to hold bags."],
@@ -817,6 +974,7 @@ const ITINERARY=[
       ["8 PM","Main group: WestJet WS1166 to PHX, recorded arrival 10:15 PM. Michael flies around the same time; follow his own ticket."]],note:"The transfer and fare are not booked. If choosing the cheaper 11 AM FlixBus instead, replace this morning with a 9:45 AM checkout and be at its Banff stop by 10:40 AM; YYC arrival is 12:55 PM."}
   ]}
 ];
+function mapLink(p,label){const a=el("a","btn sm",label+" ↗");a.href=mapUrl(p[3]);a.target="_blank";a.rel="noopener";a.setAttribute("aria-label",p[1]+" on Google Maps");return a;}
 function renderPlan(){
   $("#lodgeEach").textContent=usd(HOTELS.banffinn.total/set.group)+" each for "+set.group;
   document.querySelectorAll("#planAudience button").forEach(b=>{const on=b.dataset.v===planAudience;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));});
@@ -830,17 +988,68 @@ function renderPlan(){
       const section=el("section","day-block");section.append(el("h4",null,block.title));
       const ol=el("ol","tl");block.items.forEach(([t,x])=>{const li=el("li");li.append(el("span","time",t),el("span",null,x));ol.append(li);});section.append(ol);
       if(block.note)section.append(el("p","plan-note",block.note));card.append(section);
-    });box.append(card);
+    });
+    const eat=el("section","day-block");eat.append(el("h4",null,"Where to eat, drink and shop"));const list=el("div","food");
+    day.food.filter(f=>!f[3]||f[3]===planAudience).forEach(([label,text,ids])=>{
+      const d=el("div");d.append(el("b",null,label),el("p",null,text));
+      if(ids.length){const a=el("div","act lk");ids.forEach(id=>a.append(mapLink(PLACE[id],PLACE[id][1])));d.append(a);}
+      list.append(d);});
+    eat.append(list);card.append(eat);box.append(card);
   });
-  const ranking=$("#voteRanking");ranking.replaceChildren();
-  const live=st.conn==="live";
-  $("#voteBasisNote").textContent="Plan based on the Dec 22 snapshot below. "+(live?"Current totals are shown alongside it. New votes do not automatically move the itinerary.":"Live counts are unavailable or still connecting; these are the recorded counts, not zero votes.");
-  [...ACTS].sort((a,b)=>PLAN_VOTES[b[1]]-PLAN_VOTES[a[1]]).forEach(([,id,name])=>{
-    const row=el("div","rank-row");const d=el("div");d.append(el("b",null,name),el("div","s",PLAN_PLACEMENT[id]||"Not in the default plan · lower support; optional replacement only"));
-    const current=voters(v=>Array.isArray(v.acts)&&v.acts.includes(id)).length;
-    const n=el("div","rank-count",PLAN_VOTES[id]+" vote"+(PLAN_VOTES[id]===1?"":"s"));
-    if(live){const now=el("div","small muted","Now: "+current);n.append(now);}row.append(d,n);ranking.append(row);
+  const pl=$("#places");pl.replaceChildren();
+  PLACES.forEach(([group,list])=>{
+    const g=el("div","tgroup");g.append(el("b",null,group));pl.append(g);
+    list.forEach(p=>{const r=el("div","r");r.style.gridTemplateColumns="minmax(0,1fr) auto";
+      const d=el("div");d.append(el("div","t",p[1]),el("div","s",p[2]));r.append(d);
+      if(p[3]){const a=el("div","act lk");a.append(mapLink(p,"Map"));r.append(a);}pl.append(r);});
   });
+}
+/* Ticks are kept on this device, and shared through packing/{person} once the database rules allow that collection. */
+let packLocal={},packWho=null,packLeft=false;
+try{const x=JSON.parse(localStorage.getItem("banffTripPacking1")||"null");if(x&&typeof x==="object"&&!Array.isArray(x))packLocal=x;packWho=localStorage.getItem("banffTripPackWho");}catch(e){}
+function packPerson(){
+  const saved=PACKERS.find(p=>p[0]===packWho);if(saved)return saved;
+  const n=String(st.nick||"").trim().toLowerCase();return (n&&PACKERS.find(p=>n===p[0]||(p[0]==="dom"&&n==="dominic")))||null;
+}
+const packSections=p=>PACK.filter(s=>!s.ski||p[2]);
+function packTicks(id){const d=st.packLive&&st.packs[id];const a=d?d.items:packLocal[id];return new Set(Array.isArray(a)?a:[]);}
+function packProgress(p){const t=packTicks(p[0]);const ids=packSections(p).filter(s=>!s.shared).flatMap(s=>s.items.map(i=>i[0]));return {n:ids.filter(i=>t.has(i)).length,of:ids.length};}
+function savePack(id,ticks){
+  const items=[...ticks];packLocal[id]=items;
+  try{localStorage.setItem("banffTripPacking1",JSON.stringify(packLocal));}catch(e){}
+  if(st.packLive&&st.fs){const body={items,at:Date.now()};st.packs[id]=body;queueWrite("packing/"+id,()=>st.fs.set("packing/"+id,body));}
+  renderPack();
+}
+function renderPack(){
+  const me=packPerson(),box=$("#packWho"),lists=$("#packLists");
+  const focus=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.pack:null;
+  box.replaceChildren();
+  PACKERS.forEach(p=>{const g=packProgress(p),b=el("button",me&&me[0]===p[0]?"on":"",p[1]);b.type="button";b.dataset.pack="who-"+p[0];
+    b.setAttribute("aria-pressed",String(!!me&&me[0]===p[0]));b.append(el("small",null,g.n+" of "+g.of));
+    b.addEventListener("click",()=>{packWho=p[0];try{localStorage.setItem("banffTripPackWho",packWho);}catch(e){}renderPack();});box.append(b);});
+  $("#packTop").hidden=!me;lists.replaceChildren();
+  $("#packNote").textContent=(me?"":"Pick your name to open your list. ")+(st.packLive?"Ticks sync for the whole group, and anyone with the site can see them.":"Ticks are saved on this device only, so use the same phone or computer each time.");
+  if(me){
+    const ticks=packTicks(me[0]),g=packProgress(me);
+    $("#packTitle").textContent=me[1]+"’s list";$("#packCount").textContent=g.n===g.of?"All packed ✓":g.of-g.n+" left";
+    $("#packCount").className="pill"+(g.n===g.of?" good":"");$("#packBar").style.width=Math.round(100*g.n/g.of)+"%";
+    $("#packClear").disabled=!ticks.size;
+    packSections(me).forEach(s=>{
+      const show=s.items.filter(i=>!packLeft||!ticks.has(i[0]));if(!show.length)return;
+      const c=el("div","card"),h=el("div","card-head"),n=s.items.filter(i=>ticks.has(i[0])).length;
+      h.append(el("h2",null,s.title),el("span","pill"+(n===s.items.length?" good":""),s.shared?n+" from "+me[1]:n+" of "+s.items.length));c.append(h);
+      if(s.sub)c.append(el("p","small muted",s.sub));
+      const l=el("div","pack-list");
+      show.forEach(([id,name,sub])=>{
+        const on=ticks.has(id),r=el("button","packrow");r.type="button";r.dataset.pack=id;r.setAttribute("role","checkbox");r.setAttribute("aria-checked",String(on));
+        const k=el("span","check"+(on?" on":""));k.innerHTML=svg("check",3);const d=el("span");d.append(el("span","t",name));if(sub)d.append(el("span","s",sub));
+        if(s.shared){const others=PACKERS.filter(p=>p[0]!==me[0]&&packTicks(p[0]).has(id)).map(p=>p[1]);if(others.length)d.append(el("span","s who","Already coming with "+others.join(", ")));}
+        r.append(k,d);r.addEventListener("click",()=>{const t=packTicks(me[0]);t.has(id)?t.delete(id):t.add(id);savePack(me[0],t);});l.append(r);});
+      c.append(l);lists.append(c);
+    });
+    if(!lists.children.length)lists.append(el("div","empty","Nothing left. You’re packed!"));
+  }
+  if(focus){const f=document.querySelector('#v-pack [data-pack="'+focus+'"]');if(f)f.focus({preventScroll:true});}
 }
 function renderCosts(){
   $("#cTraveler").value=set.traveler;
@@ -859,45 +1068,13 @@ function renderCosts(){
   $("#billTotal").textContent=usd(total);
   $("#costMissing").textContent="Not a final total. Still to add: "+missing.join(", ")+". The old $45 round-trip FlixBus estimate does not cover the proposed transfers.";
 }
-function renderVote(){
-  const myV=myVote();
-  const fbx=$("#actFilter");fbx.replaceChildren();
-  [["all","All"],["free","Free"],["cheap","Cheap"],["splurge","Splurge"],["top","Most loved"]].forEach(([k,lab])=>{
-    const c=el("button","chip"+(set.filter===k?" on":""));c.type="button";
-    if(TIER[k])c.append(el("i","mk "+k));c.append(el("span",null,lab));
-    c.addEventListener("click",()=>{set.filter=k;saveSet();renderVote();});fbx.append(c);});
-  const mine=new Set(Array.isArray(myV.acts)?myV.acts:[]);
-  const cnt=id=>voters(v=>Array.isArray(v.acts)&&v.acts.includes(id));
-  let list=ACTS.filter(a=>set.filter==="all"||set.filter==="top"||a[0]===set.filter);
-  if(set.filter==="top")list=[...list].sort((x,y)=>cnt(y[1]).length-cnt(x[1]).length);
-  const ab=$("#acts");ab.replaceChildren();
-  list.forEach(([tier,id,name,sub])=>{
-    const r=el("div","r");const ic=el("span","icon-tile");ic.append(el("i","mk "+tier));r.append(ic);
-    const d=el("div");d.append(el("div","t",name));d.append(el("div","s",TIER[tier]+" · "+sub));r.append(d);
-    const ws=cnt(id),on=mine.has(id);
-    const b=el("button","heart"+(on?" on":""));b.type="button";b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",(on?"Unlike ":"Like ")+name);
-    b.innerHTML=svg("vote");b.querySelector("svg").setAttribute("fill",on?"currentColor":"none");b.append(el("span",null,String(ws.length)));
-    b.addEventListener("click",()=>saveMyVote(v=>{const s=new Set(Array.isArray(v.acts)?v.acts:[]);s.has(id)?s.delete(id):s.add(id);v.acts=[...s];}));
-    const a=el("div","act");a.append(b);r.append(a);ab.append(r);
-  });
-}
-function ago(ms){const s=(Date.now()-ms)/1000;if(s<90)return"just now";const m=s/60;if(m<60)return Math.round(m)+" min ago";const h=m/60;if(h<36)return Math.round(h)+" h ago";return new Date(ms).toLocaleDateString(undefined,{month:"short",day:"numeric"});}
-function renderIdeas(){
-  const box=$("#ideas");box.replaceChildren();
-  if(!st.ideas.length){box.append(el("div","empty",st.loaded?"No ideas yet. Post the first one!":"Loading ideas…"));return;}
-  st.ideas.forEach(i=>{
-    const c=el("div","card idea");c.append(avatar(i.who));
-    const b=el("div","body");const m=el("div","meta");m.append(el("b",null,nameOf(i.who)));if(typeof i.at==="number")m.append(el("span",null,ago(i.at)));
-    if((i.who&&i.who.uid===st.me)||st.admin){const del=el("button","link","Delete");del.type="button";del.style.fontSize=".78rem";
-      del.addEventListener("click",()=>{if(st.fs)queueWrite("ideas/"+i.id,()=>st.fs.del("ideas/"+i.id));});m.append(del);}
-    b.append(m);b.append(el("div","text",String(i.text||"")));c.append(b);box.append(c);
-  });
-}
-function renderAll(){renderMe();renderLive();renderHome();renderPays();renderPlan();renderCosts();renderVote();renderIdeas();}
+function renderAll(){renderMe();renderLive();renderHome();renderPays();renderPlan();renderPack();renderCosts();}
 
 /* ---------- controls ---------- */
 const onSet=()=>{saveSet();renderAll();};
 document.querySelectorAll("#planAudience button").forEach(b=>b.addEventListener("click",()=>{planAudience=b.dataset.v;renderPlan();}));
+$("#packLeft").addEventListener("change",e=>{packLeft=e.target.checked;renderPack();});
+$("#packClear").addEventListener("click",()=>{const p=packPerson();if(p&&window.confirm("Untick everything on "+p[1]+"’s list?"))savePack(p[0],new Set());});
 $("#cTraveler").addEventListener("change",e=>{set.traveler=e.target.value;onSet();});
 document.querySelectorAll("#cDays button").forEach(b=>b.addEventListener("click",()=>{set.days=+b.dataset.v;onSet();}));
 $("#cDisc").addEventListener("change",e=>{set.disc=e.target.checked;onSet();});
@@ -912,13 +1089,6 @@ document.querySelectorAll("#rsvp button").forEach(b=>b.addEventListener("click",
   saveMyVote(v=>{v.rsvp=v.rsvp===val?null:val;});
   if(!st.fs||!st.nick)renderAll();
 }));
-$("#ideaText").addEventListener("input",e=>{$("#ideaCount").textContent=e.target.value.length+" / 400";});
-$("#ideaForm").addEventListener("submit",e=>{
-  e.preventDefault();const text=$("#ideaText").value.trim();if(!text||!ready())return;
-  const id=st.fs.newId();const body={text:text.slice(0,400),n:st.nick,uid:st.me,at:Date.now()};
-  $("#ideaText").value="";$("#ideaCount").textContent="0 / 400";
-  queueWrite("ideas/"+id,()=>st.fs.set("ideas/"+id,body));toast("Posted");
-});
 function syncPw(){$("#pwBox").hidden=!(isPiotr($("#nameInput").value)&&!st.admin);$("#signOutBtn").hidden=!st.admin;}
 function openName(){$("#nameInput").value=st.nick||"";$("#pwInput").value="";syncPw();$("#nameSheet").hidden=false;setTimeout(()=>$("#nameInput").focus(),30);}
 function closeName(){$("#nameSheet").hidden=true;$("#pwInput").value="";}
@@ -949,7 +1119,7 @@ $("#nameForm").addEventListener("submit",async e=>{
     return;
   }
   st.nick=n;try{localStorage.setItem("banffTripNick",n);}catch(err){}
-  closeName();toast("Hi "+n+"! You can vote now.");
+  closeName();toast("Hi "+n+"!");
   if(st.me&&st.votes[st.me])saveMyVote(()=>{});else renderAll();
 });
 $("#signOutBtn").addEventListener("click",async()=>{
@@ -983,17 +1153,18 @@ show();renderAll();
     st.me=auth.currentUser.uid;st.admin=!!auth.currentUser.email&&auth.currentUser.email===ADMIN_EMAIL;
     if(st.admin)st.nick="Piotr";
     else if(isPiotr(st.nick)){st.nick=null;try{localStorage.removeItem("banffTripNick");}catch(e){}}
-  }catch(e){st.conn="down";st.loaded=true;renderAll();toast("Can't reach the shared votes. Everything else still works.");return;}
-  st.fs={set:(p,d)=>fsM.setDoc(fsM.doc(db,p),d),del:p=>fsM.deleteDoc(fsM.doc(db,p)),newId:()=>fsM.doc(fsM.collection(db,"ideas")).id};
+  }catch(e){st.conn="down";st.loaded=true;renderAll();toast("Can't reach the shared trip data. The itinerary, packing list and costs still work.");return;}
+  st.fs={set:(p,d)=>fsM.setDoc(fsM.doc(db,p),d),del:p=>fsM.deleteDoc(fsM.doc(db,p))};
   if(!st.nick)setTimeout(openName,600);
-  const seen={votes:false,ideas:false,tasks:false};
+  const seen={votes:false,tasks:false};
   const timer=setTimeout(()=>{if(!st.loaded){st.conn="down";renderLive();}},10000);
   const done=k=>{seen[k]=true;if(Object.values(seen).every(Boolean)&&!st.loaded){st.loaded=true;st.conn="live";clearTimeout(timer);renderAll();}};
   const onErr=()=>{clearTimeout(timer);st.loaded=true;st.conn="down";renderAll();toast("Lost the connection. Reload to try again.");};
   fsM.onSnapshot(fsM.collection(db,"votes"),s=>{const all={};s.docs.forEach(d=>{const v=d.data();all[d.id]=Object.assign({},v,{who:{uid:d.id,n:v.n||"Someone"}});});st.votes=all;renderAll();if(!s.metadata.fromCache)done("votes");},onErr);
-  fsM.onSnapshot(fsM.query(fsM.collection(db,"ideas"),fsM.orderBy("at","desc"),fsM.limit(200)),s=>{st.ideas=s.docs.map(d=>{const x=d.data();return {id:d.id,text:x.text,at:x.at,who:{uid:x.uid,n:x.n}};});renderIdeas();if(!s.metadata.fromCache)done("ideas");},onErr);
   fsM.onSnapshot(fsM.collection(db,"tasks"),s=>{const t={};s.docs.forEach(d=>{t[d.id]=d.data();});st.tasks=t;renderHome();if(!s.metadata.fromCache)done("tasks");},onErr);
   fsM.onSnapshot(fsM.collection(db,"payments"),s=>{const p={};s.docs.forEach(d=>{p[d.id]=d.data();});st.pays=p;st.payErr=false;renderPays();},()=>{st.payErr=true;renderPays();});
+  /* Until Piotr publishes a rule for "packing", this read is refused and the list stays on the device. */
+  fsM.onSnapshot(fsM.collection(db,"packing"),s=>{const p={};s.docs.forEach(d=>{p[d.id]=d.data();});st.packs=p;st.packLive=true;renderPack();},()=>{st.packLive=false;renderPack();});
 })();
 })();
 </script>
