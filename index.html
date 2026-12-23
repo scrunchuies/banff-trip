@@ -253,6 +253,33 @@ footer.src{font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6p
 .tgroup b{font-family:var(--display);font-size:1rem;color:var(--accent)}
 .tgroup span{font-size:.78rem;color:var(--muted)}
 .tgroup + .r{border-top:0}
+.r.place{grid-template-columns:minmax(0,1fr) auto}
+
+/* Narrow rows: buttons go under the text, so they never squeeze it. Based on the row's own width, so it also covers small windows with the sidebar. */
+.rows{container-type:inline-size}
+@container (max-width:620px){
+  .r:not(.place){grid-template-columns:auto minmax(0,1fr);gap:10px 12px;align-items:start}
+  .r:not(.place) .act{grid-column:2;justify-content:flex-start}
+  .r .icon-tile{width:38px;height:38px;border-radius:12px}
+}
+@media (max-width:640px){
+  .card{padding:16px}
+  .btn.sm{display:inline-flex;align-items:center;min-height:40px}
+  .seg button{min-height:42px}
+  .check{position:relative}
+  button.check::after{content:"";position:absolute;inset:-12px}
+  .plan-details summary{padding:6px 0}
+}
+#cAct button{padding:8px 6px;font-size:.8rem}
+@media (max-width:360px){
+  .topbar{gap:8px}
+  .topbar .brand,.topbar .me{white-space:nowrap}
+  .topbar .me{font-size:.8rem;padding-right:10px}
+  .grid3{grid-template-columns:1fr}
+  .stat{display:grid;grid-template-columns:1fr auto;align-items:center}
+  .stat b{grid-column:2;grid-row:1 / span 2}
+  #cAct button{padding:8px 4px;font-size:.76rem}
+}
 </style>
 </head>
 <body>
@@ -999,7 +1026,7 @@ function renderPlan(){
   const pl=$("#places");pl.replaceChildren();
   PLACES.forEach(([group,list])=>{
     const g=el("div","tgroup");g.append(el("b",null,group));pl.append(g);
-    list.forEach(p=>{const r=el("div","r");r.style.gridTemplateColumns="minmax(0,1fr) auto";
+    list.forEach(p=>{const r=el("div","r place");
       const d=el("div");d.append(el("div","t",p[1]),el("div","s",p[2]));r.append(d);
       if(p[3]){const a=el("div","act lk");a.append(mapLink(p,"Map"));r.append(a);}pl.append(r);});
   });
