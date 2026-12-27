@@ -33,6 +33,7 @@ Group trip website, live at https://piotrexplores.com. The owner is Piotr.
 ## Settled: don't change unless Piotr asks
 
 - Group of 7, Dec 30, 2026 to Jan 3, 2027, 1 ski day. Jack sleeps separately, so the hotel is still split 6 ways.
+- Dec 30: six people, Jack included, take the 2 PM FlixBus to Banff. Michael lands at 3:30 PM and reaches Banff at 7–7:30 PM.
 - Jan 3: 10 AM FlixBus to downtown Calgary, an afternoon there, then Route 500 to the airport for the 8 PM flights.
 - Flights: WestJet WS1161 out, WS1166 home, $191 each.
 - Hotel: Banff Inn, $1,350 total, $225 each.
