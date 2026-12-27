@@ -47,7 +47,7 @@ p{max-width:72ch}
 .av{width:28px;height:28px;display:inline-grid;place-items:center;font-size:.82rem;font-weight:800;color:#fff;flex:none}
 main{max-width:1160px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) calc(var(--tabbar) + env(safe-area-inset-bottom,0px) + 32px) max(16px,env(safe-area-inset-left,0px))}
 .view{display:flex;flex-direction:column;gap:24px}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);background:var(--white);border-top:2px solid var(--spruce);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--white);border-top:2px solid var(--spruce);padding-bottom:env(safe-area-inset-bottom,0px)}
 .tab{text-decoration:none;font-weight:700}
 .tabbar .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:var(--tabbar);color:var(--muted);font-size:.75rem}
 .tabbar .tab svg{width:22px;height:22px}
@@ -181,6 +181,20 @@ button.check::after{content:"";position:absolute;inset:-12px}
 @media (min-width:900px){.cats{display:flex}.gsec .catpick{display:none}}
 .gsec ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
 .opt{padding:14px 0;border-top:1px solid var(--line)}.opt:first-child{border-top:0;padding-top:0}.opt p{margin-top:4px;font-size:.95rem}
+
+/* Bookings */
+.bk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.bk{padding:0;gap:0}
+.bk figure{margin:0;position:relative;aspect-ratio:16/9;background:var(--sky)}
+.bk figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bk .when{position:absolute;top:0;left:0;background:var(--gold);color:var(--ink);font-weight:800;font-size:.86rem;padding:5px 10px 3px}
+.bk .when.ok{background:var(--spruce);color:#fff}
+.bk figcaption{position:absolute;right:0;bottom:0;max-width:100%;background:rgba(8,32,30,.78);color:#fff;padding:2px 8px 1px;font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk figcaption a{color:inherit}
+.bk-in{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.bk-in p{font-size:.92rem;color:var(--muted)}
+.bk-in p.who{color:var(--ink);font-weight:700}
+.bk-in .act{margin-top:auto;padding-top:8px}
 
 /* Packing */
 #packWho{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line)}
@@ -383,6 +397,14 @@ footer.src{font-size:.875rem;color:var(--muted);display:flex;flex-direction:colu
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- BOOK: #book/first, #book/next, ... -->
+  <section class="view" id="v-book" hidden>
+    <div><h1>Bookings</h1><p class="muted">Links and prices checked Dec 26, 2026. Seats and prices can change.</p></div>
+    <nav class="seg" id="bookNav" aria-label="Kinds of booking"></nav>
+    <div id="bookLists"></div>
+    <p class="small muted">Photos: Wikimedia Commons, cropped, with credit on each. Some show the kind of thing, not the exact place or vehicle.</p>
   </section>
 
   <!-- PACK -->
@@ -657,6 +679,62 @@ const TASKS=[
   ["groceries","Groceries","Stores may close Jan 1","Dec 30"]
 ];
 
+/* Bookings tab. Each item: task (its "To book" checkbox on Home), img (key in PHOTOS), tag, t(itle), who, s (details), links [label, url]; the first link is the main one. */
+const FLIX_URL=(from,to,date,n)=>"https://shop.flixbus.ca/search?departureCity="+from+"&arrivalCity="+to+"&rideDate="+date+"&adult="+n+"&_locale=en_CA";
+const CITY_YYC="e8e458e8-e334-48bd-80c6-d2d5bf3dcbd6",CITY_BANFF="33ca383d-f2f4-4744-9ef3-d4cb4b0caa78";
+/* Wikimedia Commons photos: [thumbnail path, file page name, alt text, credit, license] */
+const PHOTOS={
+  flix:["2/2c/FLIX_Bus_at_the_Intercity_Bus_Station_in_London%2C_Ontario.jpg","FLIX_Bus_at_the_Intercity_Bus_Station_in_London,_Ontario.jpg","Green FlixBus coach in Ontario","Gogerr","CC BY 4.0"],
+  road:["a/a5/Traffic_on_the_Trans-Canada_Highway_-_Banff_National_Park_%2824519347134%29.jpg","Traffic_on_the_Trans-Canada_Highway_-_Banff_National_Park_(24519347134).jpg","Snowy mountains above the highway in Banff National Park","m01229","CC BY-SA 2.0"],
+  lift:["0/0a/Lake_Louise_2017-03_ski_03.jpg","Lake_Louise_2017-03_ski_03.jpg","Chairlift and ski run at Lake Louise","Pierre5018","CC BY-SA 4.0"],
+  skis:["1/14/2018-01-01_%28136%29_Alpine_skis_in_Annaberg%2C_Lower_Austria.jpg","2018-01-01_(136)_Alpine_skis_in_Annaberg,_Lower_Austria.jpg","Skis leaning on a wooden rack in the snow","GT1976","CC BY-SA 4.0"],
+  pizza:["7/7e/Beer_and_pizza_on_display_in_a_restaurant_on_a_rustic_table_with_focus_on_the_glass_of_beer.jpg","Beer_and_pizza_on_display_in_a_restaurant_on_a_rustic_table_with_focus_on_the_glass_of_beer.jpg","Pizza and a glass of beer on a wooden table","Nenad Stojkovic","CC BY 2.0"],
+  roam:["0/0f/Banff_Roam_bus_2_wolf.jpg","Banff_Roam_bus_2_wolf.jpg","Roam bus in Banff","abdallahh","CC BY 2.0"],
+  calgary:["a/a7/Calgary_Tower_with_flame_1-cropped.jpg","Calgary_Tower_with_flame_1-cropped.jpg","Calgary Tower and downtown","Thivierr, cropped by Qyd","CC BY-SA 3.0"],
+  snowshoe:["5/52/Snowshoeing_On_Maligne_Lake_%28245998289%29.jpeg","Snowshoeing_On_Maligne_Lake_(245998289).jpeg","Snowshoer crossing a snowy lake in the Rockies","Gord Schindell","CC BY 3.0"],
+  lockers:["6/66/Storage_lockers_at_Tampere_railway_station.jpg","Storage_lockers_at_Tampere_railway_station.jpg","Row of blue luggage lockers","JIP","CC BY-SA 4.0"],
+  avenue:["5/50/Banff_Avenue%2C_Banff_%287853823354%29.jpg","Banff_Avenue,_Banff_(7853823354).jpg","Banff Avenue with Cascade Mountain behind it","InSapphoWeTrust","CC BY-SA 2.0"],
+  avenue2:["e/ef/Banff_Avenue%2C_Banff_%287889960184%29.jpg","Banff_Avenue,_Banff_(7889960184).jpg","Buildings along Banff Avenue","InSapphoWeTrust","CC BY-SA 2.0"],
+  beer:["9/98/Allagash_Beer_Flights.jpg","Allagash_Beer_Flights.jpg","Beer flights on a wooden table","Calebhsimone","CC BY-SA 4.0"],
+  westjet:["a/a6/WestJet-Boeing-737-YVR.jpg","WestJet-Boeing-737-YVR.jpg","WestJet Boeing 737 coming in to land","Makaristos","Public domain"],
+  fireworks:["a/af/Banff_New_Years_Eve_Fireworks_%2815977474337%29.jpg","Banff_New_Years_Eve_Fireworks_(15977474337).jpg","New Year’s Eve fireworks in Banff","Wilson Hui","CC BY 2.0"],
+  tower:["9/99/Calgary_Tower_%286596077317%29.jpg","Calgary_Tower_(6596077317).jpg","Looking up at Calgary Tower","Daniel from Glasgow","CC BY 2.0"],
+  slopes:["8/86/Lake_Louise_2018-03_ski.jpg","Lake_Louise_2018-03_ski.jpg","Ski slopes and mountains at Lake Louise","Pierre5018","CC BY-SA 4.0"],
+  skate:["2/2a/Skating_at_Lake_Louise.jpg","Skating_at_Lake_Louise.jpg","People skating on frozen Lake Louise","Nancymcmillan","CC BY-SA 4.0"],
+  canyon:["d/de/Johnston_canyon_winter_trip_2014_%2812021329776%29.jpg","Johnston_canyon_winter_trip_2014_(12021329776).jpg","Frozen waterfall in Johnston Canyon","Flickr user, via Commons","CC BY 2.0"],
+  springs:["6/6b/Banff_Upper_Hot_Springs.JPG","Banff_Upper_Hot_Springs.JPG","Outdoor pool at Banff Upper Hot Springs","Vigorous action","CC BY-SA 3.0"]
+};
+const LICENSE_URL={"CC BY 2.0":"by/2.0","CC BY 3.0":"by/3.0","CC BY 4.0":"by/4.0","CC BY-SA 2.0":"by-sa/2.0","CC BY-SA 3.0":"by-sa/3.0","CC BY-SA 4.0":"by-sa/4.0"};
+const BOOK=[
+  ["first","Book first","Fixed times or limited seats. Do these today.",[
+    {task:"airporter",img:"flix",tag:"Wed Dec 30 · 2:00 PM",t:"FlixBus to Banff",who:"5 seats: Piotr, Dom, Nick, Hayden, Cole",s:"Calgary Downtown (11 Ave SE) → Banff 4:05 PM. CA$26.79 each on Dec 26.",links:[["Book 5 seats",FLIX_URL(CITY_YYC,CITY_BANFF,"30.12.2026",5)]]},
+    {task:"airporter",img:"road",tag:"Wed Dec 30 · 5:00 PM",t:"Brewster Express to Banff",who:"1 seat: Michael",s:"Calgary Airport → Banff 7 PM. CA$92.40. Give Banff Inn as the drop-off.",links:[["Book shuttle","https://book-canadianrockies.pursuit.com/activities/supplier/29652881/group/2?arrivalDate=2026-12-30&productSuperCategoryId=3&productCategoryId=147&adults=1&children=0&filters=supplierId%3D29652881&from=Calgary+International+Airport&to=Banff"]]},
+    {task:"tickets",img:"lift",tag:"Thu Dec 31",t:"Lake Louise lift tickets",who:"Up to 5: Piotr, Dom, Hayden, Michael, Jack",s:"Estimate $172 + GST each. SkiBig3 was advertising a Boxing Day sale, up to 25% off, on Dec 26. Have a pass? Check its blackout dates.",links:[["Buy lift tickets","https://www.skibig3.com/products/lift-tickets/"]]},
+    {task:"rentals",img:"skis",tag:"Thu Dec 31",t:"Ski rentals",who:"Skiers who need gear",s:"Choose Banff pickup for Dec 30, not Canmore. Michael lands late, so confirm a late fitting or reserve at the resort.",links:[["Reserve in Banff","https://www.skibig3.com/products/rentals/?location=Banff"]]},
+    {task:"super8",img:"pizza",tag:"Thu Dec 31 · 6:30 PM",t:"New Year’s Eve dinner",who:"Table for 7 · Bear Street Tavern",s:"CA$10 each up front, taken off the bill, non-refundable.",links:[["Reserve table","https://www.opentable.ca/booking/experiences-availability?rid=1014859&restref=1014859&experienceId=761298&partySize=7&dateTime=2026-12-31T18%3A30"]]},
+    {task:"skibus",img:"roam",tag:"Fri Jan 1 · 11:20 AM / 4:40 PM",t:"Roam 8X to Lake Louise",who:"7 seats, both ways",s:"CA$12.50 each way per adult, plus a CA$3 fee per order. Pick the 11:20 AM out and the 4:40 PM back.",links:[["Reserve seats","https://roamtransit.betterez.com/cart/607a075d39c0361ea1fe027a"],["How it works","https://roamtransit.com/fares/reservations/winter-reservations/"]]},
+    {task:"airporter",img:"calgary",tag:"Sun Jan 3 · 10:00 AM",t:"FlixBus to Calgary",who:"7 seats: everyone",s:"135 Beaver St, Banff → Calgary Downtown 12:05 PM. CA$25.56 each on Dec 26.",links:[["Book 7 seats",FLIX_URL(CITY_BANFF,CITY_YYC,"03.01.2027",7)]]}
+  ]],
+  ["next","Reserve next","Sort these before you fly.",[
+    {task:"skibus",img:"snowshoe",tag:"Jan 1–2",t:"Skates, snowshoes and ice cleats",who:"Everyone who needs them · Snowtips-Bactrax",s:"Skates Jan 1–2, snowshoes Jan 1, cleats for Johnston Canyon Jan 2. Ask about Jan 1 hours; if closed, collect on Dec 31.",links:[["Winter rentals","https://www.snowtips-bactrax.com/winter-rentals"],["Call (403) 762-8177","tel:+14037628177"]]},
+    {task:"airporter",img:"lockers",tag:"Sun Jan 3 · noon–4 PM",t:"Bag storage in Calgary",who:"Everyone’s bags",s:"Near Calgary Tower. From CA$4.75 a bag. Pick a spot open Sunday until at least 4 PM.",links:[["Book on Bounce","https://bounce.com/luggage-storage/calgary"]]},
+    {img:"avenue",tag:"Wed Dec 30 · 7:30 PM",t:"Welcome dinner",who:"Table for 7 · Carlito’s, inside Banff Inn",s:"Call ahead. Michael joins once his shuttle is in.",links:[["Call (403) 762-3388","tel:+14037623388"],["Details","https://www.banfflakelouise.com/business/carlitos-pizzaria---banff-inn"]]},
+    {img:"beer",tag:"Sat Jan 2 · 7:00 PM",t:"Final dinner",who:"Table for 7 · pick one",s:"Pizza at Bear Street Tavern (listed closing time 9 PM), or a brewery meal at Three Bears.",links:[["Bear Street Tavern","https://www.opentable.ca/r/bear-street-tavern-banff?covers=7&dateTime=2027-01-02T19%3A00"],["Three Bears","https://www.opentable.ca/r/three-bears-brewery-and-restaurant-banff?covers=7&dateTime=2027-01-02T19%3A00"]]},
+    {task:"pluscard",img:"westjet",tag:"Dec 30 and Jan 3",t:"WestJet bags",who:"Main group, if your fare doesn’t include them",s:"Flights are booked. Carry-on and checked bags cost extra. Michael booked separately, so check your own airline.",links:[["Add bags","https://www.westjet.com/en-us/manage"]]}
+  ]],
+  ["extra","Optional","Only if you want them.",[
+    {img:"fireworks",tag:"Thu Dec 31 · late",t:"New Year’s Eve party",who:"18+ · pick one, or skip it",s:"Rose & Crown $40. Canadian Brewhouse $25 online, $30 at the door. No ticket needed: Elk & Oarsman (no cover) or Banff Ave Brewing ($5 from 9 PM).",links:[["Rose & Crown tickets","https://www.opentable.ca/booking/experiences-availability?rid=326416&restref=326416&experienceId=849860"],["Brewhouse tickets","https://www.tickettailor.com/events/cseries/2582228"]]},
+    {img:"tower",tag:"Sun Jan 3 · afternoon",t:"Calgary Tower",who:"Anyone who wants to go up",s:"Prices vary by date and are cheaper booked ahead.",links:[["Tickets","https://tickets.calgarytower.com/en/checkout"]]}
+  ]],
+  ["free","Turn up","Nothing left to book here. Just be on time.",[
+    {task:"banff",img:"avenue2",tag:"Dec 30 – Jan 3",t:"Banff Inn",who:"6 people · already booked",s:"$1,350 total. Check-in from 4 PM, checkout by 11 AM. Bring photo ID and a credit card. Jack is staying separately.",links:[["Hotel website","https://banffinn.com/"],["Call (403) 762-8844","tel:+14037628844"]]},
+    {img:"slopes",tag:"Thu Dec 31 · 7:33 AM",t:"Free ski shuttle",who:"Skiers · be at Fox Inn by 7:20 AM",s:"To Lake Louise Ski Resort, back at 3:45 PM. The schedule page doesn’t mention reservations; email the resort if you want to be sure.",links:[["Schedule","https://www.skilouise.com/getting-here/by-shuttle/"]]},
+    {img:"skate",tag:"Jan 1 and 2",t:"Outdoor ice rinks",who:"Everyone",s:"Lake Louise on Jan 1, Banff Recreation Grounds on Jan 2. Both free, weather permitting. Only the skates need reserving.",links:[["Lake rink","https://www.banfflakelouise.com/experiences/ice-skating-lake-louise"]]},
+    {img:"canyon",tag:"Sat Jan 2 · 9:15 AM",t:"Johnston Canyon",who:"Everyone · Roam Route 9",s:"CA$5 each way, no reservations. Be at the high school hub by 8:55 AM.",links:[["Route 9","https://roamtransit.com/schedules-routes/johnston-canyon-regional-route-9"]]},
+    {img:"springs",tag:"Sat Jan 2 · 4:30 PM",t:"Upper Hot Springs",who:"Everyone",s:"Walk-up admission, around CA$20. Expect a queue.",links:[["Hours and prices","https://www.hotsprings.ca/banff/"]]}
+  ]]
+];
+
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
@@ -667,6 +745,7 @@ const ICONS={
   plan:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
   costs:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/>',
   guide:'<path d="M4 4h16v16H4zM4 9h16M9 9v11"/>',
+  book:'<path d="M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z"/><path d="M14 6v2M14 11v2M14 16v2"/>',
   pack:'<path d="M6 10a6 6 0 0 1 12 0v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M9.5 4.5V3h5v1.5M9 10h6M9 21v-6h6v6"/>',
   check:'<path d="m5 12 5 5 9-10"/>'
 };
@@ -783,7 +862,7 @@ function setTask(id,patch){
 }
 
 /* ---------- navigation ---------- */
-const VIEWS=[["home","Home"],["plan","Itinerary"],["guide","Guide"],["pack","Packing"],["costs","Costs"]];
+const VIEWS=[["home","Home"],["plan","Itinerary"],["book","Bookings"],["guide","Guide"],["pack","Packing"],["costs","Costs"]];
 function buildNav(box){VIEWS.forEach(([id,label])=>{const a=el("a","tab");a.href="#"+id;a.dataset.view=id;a.innerHTML=svg(id);a.append(el("span",null,label));box.append(a);});}
 buildNav($("#tabNav"));buildNav($("#topNav"));
 const DAYS=[["dec30","Arrive"],["dec31","Ski and New Year’s Eve"],["jan1","Lake Louise"],["jan2","Johnston Canyon"],["jan3","Fly home"]];
@@ -801,6 +880,8 @@ function show(){
   if(v==="plan"){const i=DAYS.findIndex(d=>d[0]===sub);if(i>=0)day=i;dayPart="plan";renderPlan();}
   if(v==="guide"){const g=GUIDE.some(x=>x[0]===sub)?sub:"food";document.querySelectorAll(".gsec").forEach(n=>{n.hidden=n.dataset.g!==g;});
     const nav=$("#gNav");nav.replaceChildren();GUIDE.forEach(([id,label])=>{const a=el("a",id===g?"on":"",label);a.href="#guide/"+id;if(id===g)a.setAttribute("aria-current","true");nav.append(a);});}
+  if(v==="book"){const g=BOOK.some(x=>x[0]===sub)?sub:BOOK[0][0];renderBook();document.querySelectorAll(".bk-sec").forEach(n=>{n.hidden=n.dataset.b!==g;});
+    const nav=$("#bookNav");nav.replaceChildren();BOOK.forEach(([id,label])=>{const a=el("a",id===g?"on":"",label);a.href="#book/"+id;if(id===g)a.setAttribute("aria-current","true");nav.append(a);});}
   if(v==="costs"){const paid=sub==="paid";$("#costMine").hidden=paid;$("#costSub").hidden=paid;$("#payCard").hidden=!paid;
     document.querySelectorAll("#costNav a").forEach((a,i)=>{const on=(i===1)===paid;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","true");else a.removeAttribute("aria-current");});}
   window.scrollTo(0,0);
@@ -848,6 +929,7 @@ function renderHome(){
     else if(!t.done){const c=el("button","btn sm","I'll book it");c.type="button";c.addEventListener("click",()=>setTask(id,{who:{uid:st.me,n:st.nick}}));a.append(c);}
     r.append(a);box.append(r);
   });
+  renderBook();
   $("#taskCount").textContent=doneN+" of "+TASKS.length+" done";
   $("#taskCount").className="pill"+(doneN===TASKS.length?" good":"");
 }
@@ -1062,6 +1144,28 @@ function renderCosts(){
   rows.forEach(([a,b,c])=>{const l=el("div","line");const d=el("div");d.append(el("span",null,a));d.append(el("small",null,c));l.append(d);l.append(el("span","amt",b===null?"TBD":b?usd(b):"$0"));box.append(l);});
   $("#billTotal").textContent=usd(total);
   $("#costMissing").textContent="Not a final total."+(missing.length?" Still to add: "+missing.join(", ")+".":"");
+}
+/* Built once, so photos don't reload on every sync; only the date labels change when a Home checkbox is ticked. */
+const bookWhen=[];
+function renderBook(){
+  const box=$("#bookLists");
+  if(!box.children.length)BOOK.forEach(([id,,sub,items],n)=>{
+    const sec=el("div","gsec bk-sec"),grid=el("div","bk-grid");sec.dataset.b=id;sec.hidden=n>0;sec.append(el("h2",null,sub));
+    items.forEach(b=>{
+      const [src,page,alt,by,lic]=PHOTOS[b.img],card=el("article","card bk"),fig=el("figure"),img=el("img");
+      img.loading="lazy";img.alt=alt;img.addEventListener("error",()=>{img.hidden=true;});
+      img.src="https://thumb.wikimedia.org/wikipedia/commons/thumb/"+src+"/960px-"+src.split("/").pop();
+      const when=el("span","when"),cap=el("figcaption");bookWhen.push([when,b]);
+      const link=(t,u)=>{const a=el("a",null,t);a.href=u;a.target="_blank";a.rel="noopener";return a;};
+      cap.append("Photo: ",link(by,"https://commons.wikimedia.org/wiki/File:"+encodeURIComponent(page)),", ",LICENSE_URL[lic]?link(lic,"https://creativecommons.org/licenses/"+LICENSE_URL[lic]+"/"):lic);
+      fig.append(img,when,cap);
+      const d=el("div","bk-in"),a=el("div","act");d.append(el("h3",null,b.t),el("p","who",b.who),el("p",null,b.s));
+      b.links.forEach(([label,url],i)=>{const x=el("a","btn sm"+(i?"":" primary"),label);x.href=url;if(!url.startsWith("tel:")){x.target="_blank";x.rel="noopener";}a.append(x);});
+      d.append(a);card.append(fig,d);grid.append(card);
+    });
+    sec.append(grid);box.append(sec);
+  });
+  bookWhen.forEach(([w,b])=>{const ok=!!(st.tasks[b.task]||{}).done;w.textContent=(ok?"Done · ":"")+b.tag;w.classList.toggle("ok",ok);});
 }
 function renderAll(){renderMe();renderLive();renderHome();renderPays();renderPlan();renderPack();renderCosts();}
 

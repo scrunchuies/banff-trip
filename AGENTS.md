@@ -22,10 +22,11 @@ Group trip website, live at https://piotrexplores.com. The owner is Piotr.
 
 - Prices and options: `FLIX`, `LIFT`, `FOOD`, `ACT_BUDGET`, `HOTELS`, `RET` (flights), `TASKS`, `PAYERS`.
 - Day-by-day plan and its food suggestions: `ITINERARY`. Restaurants, pubs, shops and essentials: `PLACES`.
+- Bookings page: `BOOK` (items, links, prices) and `PHOTOS` (Wikimedia Commons pictures; keep the credit and license). "Done" labels follow the `TASKS` checkboxes.
 - Packing list: `PACKERS` (people) and `PACK` (items). Don't rename item ids; saved ticks use them.
 - Cost math: `costs()`.
-- One render function per section: `renderHome`, `renderPlan` (one day at a time), `renderPlaces`, `renderPack`, `renderCosts`, `renderPays`.
-- Pages and sub-pages use the address: `#plan/jan2`, `#guide/groceries`, `#costs/paid`. `DAYS` and `GUIDE` hold their names; `show()` switches between them.
+- One render function per section: `renderHome`, `renderPlan` (one day at a time), `renderPlaces`, `renderBook`, `renderPack`, `renderCosts`, `renderPays`.
+- Pages and sub-pages use the address: `#plan/jan2`, `#guide/groceries`, `#book/first`, `#costs/paid`. `DAYS` and `GUIDE` hold their names; `show()` switches between them.
 - Food, groceries, tickets, transport, backup plans and laundry live in the Guide page, not under the itinerary.
 - The links, hikes, day options and bus directions are plain HTML, not data.
 
