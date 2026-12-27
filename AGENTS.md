@@ -24,7 +24,9 @@ Group trip website, live at https://piotrexplores.com. The owner is Piotr.
 - Day-by-day plan and its food suggestions: `ITINERARY`. Restaurants, pubs, shops and essentials: `PLACES`.
 - Packing list: `PACKERS` (people) and `PACK` (items). Don't rename item ids; saved ticks use them.
 - Cost math: `costs()`.
-- One render function per section: `renderHome`, `renderPlan`, `renderPack`, `renderCosts`, `renderPays`.
+- One render function per section: `renderHome`, `renderPlan` (one day at a time), `renderPlaces`, `renderPack`, `renderCosts`, `renderPays`.
+- Pages and sub-pages use the address: `#plan/jan2`, `#guide/groceries`, `#costs/paid`. `DAYS` and `GUIDE` hold their names; `show()` switches between them.
+- Food, groceries, tickets, transport, backup plans and laundry live in the Guide page, not under the itinerary.
 - The links, hikes, day options and bus directions are plain HTML, not data.
 
 ## Settled: don't change unless Piotr asks
@@ -33,7 +35,7 @@ Group trip website, live at https://piotrexplores.com. The owner is Piotr.
 - Jan 3: 10 AM FlixBus to downtown Calgary, an afternoon there, then Route 500 to the airport for the 8 PM flights.
 - Flights: WestJet WS1161 out, WS1166 home, $191 each.
 - Hotel: Banff Inn, $1,350 total, $225 each.
-- Dark "Alpine night" look, Sora headings, current layout.
+- Light "clear winter day" look: snow, spruce, lake turquoise and larch gold, Overpass type, square corners, no emoji icons. Nothing important at the bottom of a long page.
 - No rental car.
 
 ## How to work
