@@ -56,7 +56,8 @@ button:focus-visible{outline:3px solid #fff}
     <button id="crumbs">Clear my trail</button>
     <button id="pause">Pause GPS</button>
   </div>
-  <p style="opacity:.75;margin-top:12px">In Slopes: Logbook, open the day, tap the three dots under the date, Export As, GPX File, All Day Single Track, Save to Files. Then tap Load GPX / KML here and pick it.</p>
+  <p style="opacity:.75;margin-top:12px">Orange dots are places your recording stood still for 3+ minutes. Tap one for the time.</p>
+  <p style="opacity:.75">In Slopes: Logbook, open the day, tap the three dots under the date, Export As, GPX File, All Day Single Track, Save to Files. Then tap Load GPX / KML here and pick it.</p>
 </div>
 <input type="file" id="file" accept=".gpx,.kml,.kmz,application/gpx+xml,application/vnd.google-earth.kml+xml,application/vnd.google-earth.kmz,application/xml,text/xml,*/*">
 <div id="bar">
@@ -93,6 +94,22 @@ const routeLine=L.polyline([], {color:'#ff3b30',weight:5,dashArray:'8 8',opacity
 const routeHalo=L.polyline([], {color:'#000',weight:8,opacity:.25,interactive:false}).addTo(map); routeHalo.bringToBack();
 const pts=L.layerGroup().addTo(map);
 let sketching=false;
+let stops=store.get('stops')||[];
+const stopLayer=L.layerGroup().addTo(map);
+const hm=t=>new Date(t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit',timeZone:'America/Edmonton'});
+function findStops(p){
+  const out=[];if(!p.length||!isFinite(p[0][2]))return out;
+  let i=0;
+  while(i<p.length){let j=i;while(j+1<p.length&&dist(p[i],p[j+1])<30)j++;
+    const dur=(p[j][2]-p[i][2])/60000;
+    if(dur>=3){out.push([p[i][0],p[i][1],p[i][2],Math.round(dur)]);i=j+1}else i++}
+  return out;
+}
+function drawStops(){
+  stopLayer.clearLayers();
+  stops.forEach(([la,lo,t,m])=>L.circleMarker([la,lo],{radius:m>=15?11:8,color:'#fff',weight:2,fillColor:'#ff9500',fillOpacity:.95}).bindPopup(`<b>Stopped ${m} min</b><br>from ${hm(t)}`).addTo(stopLayer));
+  store.set('stops',stops);
+}
 function drawRoute(){
   routeLine.setLatLngs(route);routeHalo.setLatLngs(route);pts.clearLayers();
   if(sketching)route.forEach(p=>L.circleMarker(p,{radius:5,color:'#fff',weight:2,fillColor:'#ff3b30',fillOpacity:1}).addTo(pts));
@@ -102,7 +119,7 @@ function drawRoute(){
 $('sketch').onclick=()=>{sketching=!sketching;$('sketch').classList.toggle('on',sketching);$('sketch').textContent=sketching?'Done drawing':'Draw by tapping';if(sketching){if(!routeName)routeName='Sketched route';msg('Tap the map along the way you skied. Use the lift line as a guide.');$('sheet').classList.remove('open')}drawRoute()};
 map.on('click',e=>{if(!sketching)return;route.push([+e.latlng.lat.toFixed(6),+e.latlng.lng.toFixed(6)]);drawRoute()});
 $('undo').onclick=()=>{route.pop();drawRoute()};
-$('clear').onclick=()=>{if($('clear').dataset.arm){route=[];routeName='';drawRoute();delete $('clear').dataset.arm;$('clear').classList.remove('warn');$('clear').textContent='Clear route'}else{$('clear').dataset.arm=1;$('clear').classList.add('warn');$('clear').textContent='Tap again to clear';setTimeout(()=>{delete $('clear').dataset.arm;$('clear').classList.remove('warn');$('clear').textContent='Clear route'},3000)}};
+$('clear').onclick=()=>{if($('clear').dataset.arm){route=[];routeName='';stops=[];drawStops();drawRoute();delete $('clear').dataset.arm;$('clear').classList.remove('warn');$('clear').textContent='Clear route'}else{$('clear').dataset.arm=1;$('clear').classList.add('warn');$('clear').textContent='Tap again to clear';setTimeout(()=>{delete $('clear').dataset.arm;$('clear').classList.remove('warn');$('clear').textContent='Clear route'},3000)}};
 
 // File loading: GPX, KML, KMZ
 $('file').onchange=async e=>{
@@ -114,18 +131,19 @@ $('file').onchange=async e=>{
     const doc=new DOMParser().parseFromString(text,'application/xml');
     let p=[];
     const trk=[...doc.getElementsByTagName('trkpt'),...doc.getElementsByTagName('rtept')];
-    if(trk.length)p=trk.map(n=>[+n.getAttribute('lat'),+n.getAttribute('lon')]);
+    if(trk.length)p=trk.map(n=>[+n.getAttribute('lat'),+n.getAttribute('lon'),Date.parse(n.getElementsByTagName('time')[0]?.textContent||'')]);
     if(!p.length){
       for(const c of doc.getElementsByTagName('coordinates'))c.textContent.trim().split(/\s+/).forEach(s=>{const [lo,la]=s.split(',').map(Number);if(isFinite(la)&&isFinite(lo))p.push([la,lo])});
       if(!p.length)for(const c of doc.getElementsByTagNameNS('*','coord')){const [lo,la]=c.textContent.trim().split(/\s+/).map(Number);if(isFinite(la)&&isFinite(lo))p.push([la,lo])}
     }
     p=p.filter(a=>isFinite(a[0])&&isFinite(a[1])&&Math.abs(a[0])<=90);
     if(p.length<2)throw new Error('No track points found in that file');
+    stops=findStops(p);
     // thin very dense tracks (keep a point every ~3 m)
-    const out=[p[0]];for(const q of p)if(dist(out[out.length-1],q)>3)out.push(q);
+    const out=[p[0].slice(0,2)];for(const q of p)if(dist(out[out.length-1],q)>3)out.push([q[0],q[1]]);
     route=out;routeName=f.name.replace(/\.[^.]+$/,'');sketching=false;$('sketch').classList.remove('on');$('sketch').textContent='Draw by tapping';
-    drawRoute();map.fitBounds(routeLine.getBounds(),{padding:[40,40]});setFollow(false);$('sheet').classList.remove('open');
-    msg(`Loaded ${route.length} points`);
+    drawStops();drawRoute();map.fitBounds(routeLine.getBounds(),{padding:[40,40]});setFollow(false);$('sheet').classList.remove('open');
+    msg(`Loaded ${route.length} points`+(stops.length?`, ${stops.length} stops marked in orange`:''));
   }catch(err){msg('Could not read that file: '+err.message)}
   e.target.value='';
 };
@@ -202,7 +220,7 @@ $('compass').onclick=async()=>{
   catch(err){msg('Compass not available')}
 };
 
-drawRoute();
+drawStops();drawRoute();
 if(route.length>1&&!pos)map.fitBounds(routeLine.getBounds(),{padding:[40,40]});
 }
 </script>
