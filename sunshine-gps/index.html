@@ -41,7 +41,7 @@ button:focus-visible{outline:3px solid #fff}
   <div id="gps">Waiting for GPS…</div>
 </div>
 <div id="layers">
-  <button id="lyr">Topo</button>
+  <button id="lyr">Sat</button>
   <button id="north">Center</button>
 </div>
 <div id="msg"></div>
@@ -75,17 +75,17 @@ const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){retu
 const msg=t=>{const m=$('msg');m.textContent=t;m.style.display='block';clearTimeout(msg.t);msg.t=setTimeout(()=>m.style.display='none',3500)};
 
 // Map, centered on Goat's Eye at Sunshine Village
-const map=L.map('map',{zoomControl:false,attributionControl:true}).setView([51.0725,-115.7860],15);
+const map=L.map('map',{zoomControl:false,attributionControl:true}).setView([51.0850,-115.7850],14);
 const bases=[
- ['Topo',L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,subdomains:'abc',attribution:'© OpenTopoMap, © OpenStreetMap'})],
  ['Sat',L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'© Esri'})],
+ ['Topo',L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{maxZoom:17,subdomains:'abc',attribution:'© OpenTopoMap, © OpenStreetMap'})],
  ['Street',L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'})]
 ];
-let bi=store.get('base')|0; if(bi>=bases.length)bi=0;
+let bi=store.get('base2')|0; if(bi>=bases.length)bi=0;
 bases[bi][1].addTo(map);
 const pistes=L.tileLayer('https://tiles.opensnowmap.org/pistes/{z}/{x}/{y}.png',{maxZoom:18,opacity:.95,attribution:'Runs © OpenSnowMap'}).addTo(map);
 $('lyr').textContent=bases[bi][0];
-$('lyr').onclick=()=>{map.removeLayer(bases[bi][1]);bi=(bi+1)%bases.length;bases[bi][1].addTo(map);pistes.bringToFront();$('lyr').textContent=bases[bi][0];store.set('base',bi)};
+$('lyr').onclick=()=>{map.removeLayer(bases[bi][1]);bi=(bi+1)%bases.length;bases[bi][1].addTo(map);pistes.bringToFront();$('lyr').textContent=bases[bi][0];store.set('base2',bi)};
 
 // Route (red dashed) + sketch
 let route=store.get('route')||[]; let routeName=store.get('routeName')||'';
